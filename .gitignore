@@ -7,11 +7,11 @@ docs/kwav/
 kwav/examples/test-project/docs/
 
 # Personal notes
+kwav-pb.md
 kwav-prompt-builder.md
 
 # Local Claude settings
-.claude/settings.local.json
+.claude/
 
 .DS_Store
 Thumbs.db
-kwav-pb.md
