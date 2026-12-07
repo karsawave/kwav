@@ -25,7 +25,7 @@ body:
     attributes:
       label: kwav version
       description: "`version` in SKILL.md"
-      placeholder: 1.2.0
+      placeholder: 1.2.1
     validations:
       required: true
   - type: input

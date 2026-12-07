@@ -1,5 +1,8 @@
 # Changelog
 
+## kwav (Karsa Wave Audit) 1.2.1 · 2026-12-07
+- CI: `actions/checkout` and `actions/setup-python` bumped to v7
+
 ## kwav (Karsa Wave Audit) 1.2.0 · 2026-12-07
 - Stack references: Next.js, Express, Django, Go
 - `test/check_report.py` checks a report against `EXPECTED.md`; CI runs it on the sample report

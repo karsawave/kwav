@@ -4,14 +4,14 @@ description: Use when the user types /kwav or asks to audit a project's security
 license: MIT
 allowed-tools: Read Grep Glob Bash(git rev-parse:*) Bash(git diff:*) Bash(git log:*) Bash(git ls-files:*) Bash(git status:*) Bash(composer audit:*) Bash(npm audit:*) Bash(go vet:*) Bash(govulncheck:*)
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   author: karsawave
   repository: https://github.com/karsawave/kwav
 ---
 
 # kwav · Karsa Wave Audit
 
-Version 1.2.0. A project audit skill that only produces reports. kwav never changes code.
+Version 1.2.1. A project audit skill that only produces reports. kwav never changes code.
 
 ## Language
 
@@ -64,7 +64,7 @@ Unknown argument or invalid modifier: show the "Help" block and stop. Do not gue
 Show exactly this, in the report language (translate the descriptions for Indonesian, keep the commands):
 
 ```
-kwav · Karsa Wave Audit · version 1.2.0
+kwav · Karsa Wave Audit · version 1.2.1
 
 /kwav system          Architecture map, data flow, integrations, single points of failure
 /kwav security        OWASP-based security audit
