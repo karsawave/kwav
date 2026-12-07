@@ -3,14 +3,14 @@ name: kwav
 description: Use when the user types /kwav or asks to audit a project's security, performance, code quality, tests, database, UI, SEO, infra, SDLC, privacy, or docs (also in Indonesian).
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: karsawave
   repository: https://github.com/karsawave/kwav
 ---
 
 # kwav · Karsa Wave Audit
 
-Version 1.0.0. A project audit skill that only produces reports. kwav never changes code.
+Version 1.0.1. A project audit skill that only produces reports. kwav never changes code.
 
 ## Language
 
@@ -63,7 +63,7 @@ Unknown argument or invalid modifier: show the "Help" block and stop. Do not gue
 Show exactly this, in the report language (translate the descriptions for Indonesian, keep the commands):
 
 ```
-kwav · Karsa Wave Audit · version 1.0.0
+kwav · Karsa Wave Audit · version 1.0.1
 
 /kwav system          Architecture map, data flow, integrations, single points of failure
 /kwav security        OWASP-based security audit
