@@ -21,13 +21,13 @@ kwav adalah Agent Skill yang mengaudit proyek software dan menulis laporan: secu
 Potongan hasil `/kwav all` di [proyek uji](skills/kwav/examples/test-project/) (laporan lengkap berbahasa Inggris: [sample-report.md](skills/kwav/examples/test-project/sample-report.md)). Kalau Anda menulis dalam Bahasa Indonesia, laporannya ditulis dalam Bahasa Indonesia dengan label Lokasi, Bukti, Dampak, Mitigasi cepat, dan Solusi permanen.
 
 ```
-🔴 [CRITICAL] SQL injection in order search
+🔴 [CRITICAL] SEC-2 SQL injection in order search
 Module: security, db
 Location: orders.php:13
 Evidence:
     $sql = "SELECT * FROM orders WHERE user_id = $userId AND status LIKE '%" . $q . "%'";
-Impact: Any logged-in user can read or modify any table (other users' orders, invoices, users) with a crafted `q`.
-Permanent fix: `prepare('SELECT ... WHERE user_id = ? AND status LIKE ?')` and bind `'%' . $q . '%'`.
+Impact: Any logged-in user can read or change any table through `q`, including other users' orders and the users table.
+Permanent fix: Use a prepared statement: `prepare("... AND status LIKE ?")` and `execute([$userId, '%' . $q . '%'])`.
 ```
 
 ## Pasang
@@ -93,7 +93,7 @@ kwav membaca kode dan file konfigurasi. kwav tidak memindai server yang sedang b
 
 | Proyek | Yang bisa diharapkan |
 |---|---|
-| CodeIgniter 4, Laravel, NestJS, Astro, Flutter, Electron | solusi memakai fitur bawaan framework |
+| CodeIgniter 4, Laravel, NestJS, Express, Next.js, Astro, Django, Go, Flutter, Electron | solusi memakai fitur bawaan framework |
 | Bahasa dan framework lain | audit tetap penuh, solusi ditandai "konsep, verifikasi sesuai framework" |
 | Kondisi server (firewall, SSH, backup, HTTPS) | dicek hanya kalau konfigurasinya ada di repo, selain itu masuk "Tidak dicek" |
 | Performa | menemukan penyebab di kode, angka nyata butuh pengukuran Anda (kwav memberi perintahnya) |

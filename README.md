@@ -23,20 +23,20 @@ An excerpt from `/kwav all` on the [test project](skills/kwav/examples/test-proj
 
 ```
 kwav · Karsa Wave Audit · all · test-project
-kwav version: 1.0.0 · Date: 2026-12-07 · Mode: full
+kwav version: 1.1.0 · Date: 2026-12-07 · Mode: full
 
-Summary: 🔴 3 · 🟠 3 · 🟡 8 · 🔵 2
+Summary: 🔴 3 · 🟠 3 · 🟡 9 · 🔵 2
 
-🔴 [CRITICAL] SQL injection in order search
+🔴 [CRITICAL] SEC-2 SQL injection in order search
 Module: security, db
 Location: orders.php:13
 Evidence:
     $q = $_GET['q'] ?? '';
     $sql = "SELECT * FROM orders WHERE user_id = $userId AND status LIKE '%" . $q . "%'";
     $orders = db()->query($sql)->fetchAll(PDO::FETCH_ASSOC);
-Impact: Any logged-in user can read or modify any table (other users' orders, invoices, users) with a crafted `q`.
-Quick mitigation: Remove the `q` filter until the query is parameterized.
-Permanent fix: `prepare('SELECT ... WHERE user_id = ? AND status LIKE ?')` and bind `'%' . $q . '%'` (concept, verify for your framework).
+Impact: Any logged-in user can read or change any table through `q`, including other users' orders and the users table.
+Quick mitigation: Reject `q` values that are not in a fixed list of status values.
+Permanent fix: Use a prepared statement: `prepare("... AND status LIKE ?")` and `execute([$userId, '%' . $q . '%'])`.
 ```
 
 ## Install
@@ -95,7 +95,7 @@ kwav reads source code and config files. It does not scan a running server.
 
 | Project | What to expect |
 |---|---|
-| CodeIgniter 4, Laravel, NestJS, Astro, Flutter, Electron | fixes use the framework's own features |
+| CodeIgniter 4, Laravel, NestJS, Express, Next.js, Astro, Django, Go, Flutter, Electron | fixes use the framework's own features |
 | Other languages and frameworks | full audit, fixes marked "concept, verify for your framework" |
 | Server state (firewall, SSH, backups, HTTPS) | checked only if config is in the repo, otherwise listed under "Not checked" |
 | Performance | finds causes in code; real numbers need your measurements (kwav gives the commands) |
@@ -133,9 +133,17 @@ The version in use is `version` in `skills/kwav/SKILL.md`; compare it with [Rele
 skills/kwav/          the skill: SKILL.md, modules, stacks, templates, test project
 .claude-plugin/       Claude Code plugin manifests
 .github/workflows/    checks on every push, release on every v* tag
+test/                 check_report.py: compares a report with EXPECTED.md
 ```
 
-To test a change, run `/kwav all` in `skills/kwav/examples/test-project/` and compare with its `EXPECTED.md`: every required finding must appear, and no false ones. Keep `version` in `SKILL.md` and `.claude-plugin/plugin.json` in sync.
+To test a change:
+
+1. Copy `skills/kwav/examples/test-project/*.php` to an empty folder and run `/kwav all` there.
+2. Run `python test/check_report.py <that folder>/docs/kwav/all-<date>.md`. Every required finding must print `OK`.
+3. Read the rest of the report for false findings (see "False findings" in `EXPECTED.md`).
+4. If the report format changed, replace `sample-report.md` with the new report; CI checks it.
+
+Conventions: everything in the skill is written in English, and every new command or config key gets an Indonesian alias. Keep `version` in `SKILL.md` and `.claude-plugin/plugin.json` in sync, and add a `CHANGELOG.md` entry; a `v*` tag publishes the release. Report a false finding or wrong severity with the [issue form](https://github.com/karsawave/kwav/issues/new/choose).
 
 ## License
 

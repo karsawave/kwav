@@ -1,5 +1,11 @@
 # Changelog
 
+## kwav (Karsa Wave Audit) 1.2.0 · 2026-12-07
+- Stack references: Next.js, Express, Django, Go
+- `test/check_report.py` checks a report against `EXPECTED.md`; CI runs it on the sample report
+- Sample report regenerated with finding IDs
+- Issue templates for false findings and ideas
+
 ## kwav (Karsa Wave Audit) 1.1.0 · 2026-12-07
 - Finding IDs from checklist numbers (`SEC-13`, `DB-3`, `UI-1`)
 - Comparison with the previous report: `[new]`/`[open]` per finding, "Fixed since last report", and a summary line

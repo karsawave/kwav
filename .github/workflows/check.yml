@@ -43,6 +43,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Sample report has every required finding
+        run: python test/check_report.py skills/kwav/examples/test-project/sample-report.md
+
       - name: Validate with skills-ref
         run: |
           pip install -q "git+https://github.com/agentskills/agentskills.git#subdirectory=skills-ref"

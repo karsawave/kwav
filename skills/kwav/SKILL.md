@@ -2,16 +2,16 @@
 name: kwav
 description: Use when the user types /kwav or asks to audit a project's security, performance, code quality, tests, database, UI, SEO, infra, SDLC, privacy, or docs (also in Indonesian).
 license: MIT
-allowed-tools: Read Grep Glob Bash(git rev-parse:*) Bash(git diff:*) Bash(git log:*) Bash(git ls-files:*) Bash(git status:*) Bash(composer audit:*) Bash(npm audit:*)
+allowed-tools: Read Grep Glob Bash(git rev-parse:*) Bash(git diff:*) Bash(git log:*) Bash(git ls-files:*) Bash(git status:*) Bash(composer audit:*) Bash(npm audit:*) Bash(go vet:*) Bash(govulncheck:*)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: karsawave
   repository: https://github.com/karsawave/kwav
 ---
 
 # kwav · Karsa Wave Audit
 
-Version 1.1.0. A project audit skill that only produces reports. kwav never changes code.
+Version 1.2.0. A project audit skill that only produces reports. kwav never changes code.
 
 ## Language
 
@@ -64,7 +64,7 @@ Unknown argument or invalid modifier: show the "Help" block and stop. Do not gue
 Show exactly this, in the report language (translate the descriptions for Indonesian, keep the commands):
 
 ```
-kwav · Karsa Wave Audit · version 1.1.0
+kwav · Karsa Wave Audit · version 1.2.0
 
 /kwav system          Architecture map, data flow, integrations, single points of failure
 /kwav security        OWASP-based security audit
@@ -116,6 +116,10 @@ Indonesian aliases work too: sistem, performa, kode, privasi, docs buat.
    - [stacks/astro.md](stacks/astro.md): `astro.config.*`
    - [stacks/flutter.md](stacks/flutter.md): `pubspec.yaml` with a `flutter` dependency
    - [stacks/electron.md](stacks/electron.md): `electron` in `package.json`
+   - [stacks/nextjs.md](stacks/nextjs.md): `next` in `package.json`
+   - [stacks/express.md](stacks/express.md): `express` in `package.json` (not with `@nestjs/core`)
+   - [stacks/django.md](stacks/django.md): `manage.py` and `django` in the Python dependencies
+   - [stacks/go.md](stacks/go.md): `go.mod`
 
    Load only matches. With no match, use general principles and label every permanent fix "concept, verify for your framework".
 4. **Relevance.** Skip irrelevant modules with a one-line reason. Example: "seo skipped: project is an API with no public pages."

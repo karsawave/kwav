@@ -1,0 +1,50 @@
+name: False finding or wrong severity
+description: kwav reported something that is not a problem, missed a real one, or got the severity wrong
+labels: ["finding"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong
+      options:
+        - False finding (not a real problem)
+        - Missed finding (a real problem was not reported)
+        - Wrong severity
+        - Wrong fix suggestion
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      placeholder: /kwav security
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: kwav version
+      description: "`version` in SKILL.md"
+      placeholder: 1.2.0
+    validations:
+      required: true
+  - type: input
+    id: stack
+    attributes:
+      label: Stack
+      placeholder: Laravel 11, PHP 8.3
+  - type: textarea
+    id: finding
+    attributes:
+      label: The finding from the report
+      description: Paste the finding (ID, location, evidence). Remove secrets and private code you cannot share.
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is wrong
+      description: For example, the input is validated in middleware at a given file and line.
+    validations:
+      required: true

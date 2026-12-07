@@ -1,0 +1,15 @@
+name: Idea
+description: A new check, stack, or feature
+labels: ["idea"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would it solve
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: For a new check, name the module and an example of the code it should catch.
