@@ -13,21 +13,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Version in SKILL.md matches the tag
+      - name: Versions in SKILL.md and plugin.json match the tag
         run: |
           tag="${GITHUB_REF_NAME#v}"
-          grep -q "version: \"$tag\"" kwav/SKILL.md || { echo "SKILL.md version does not match tag $tag"; exit 1; }
+          grep -q "version: \"$tag\"" skills/kwav/SKILL.md || { echo "SKILL.md version does not match tag $tag"; exit 1; }
+          test "$(jq -r .version .claude-plugin/plugin.json)" = "$tag" || { echo "plugin.json version does not match tag $tag"; exit 1; }
 
       - name: Build kwav.skill
         run: |
           mkdir -p dist
-          zip -rq dist/kwav.skill kwav -x 'kwav/examples/*/docs/*'
-          unzip -l dist/kwav.skill | head -n 5
+          cd skills && zip -rq ../dist/kwav.skill kwav -x 'kwav/examples/*/docs/*'
+          cd .. && unzip -l dist/kwav.skill | head -n 5
 
       - name: Release notes from CHANGELOG
         run: |
           tag="${GITHUB_REF_NAME#v}"
-          awk -v v="$tag" '/^## /{p = index($0, v) > 0; next} p' kwav/CHANGELOG.md > notes.md
+          awk -v v="$tag" '/^## /{p = index($0, v) > 0; next} p' skills/kwav/CHANGELOG.md > notes.md
           cat notes.md
 
       - name: Publish release

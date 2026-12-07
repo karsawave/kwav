@@ -1,0 +1,11 @@
+{
+  "name": "kwav",
+  "owner": { "name": "Roma" },
+  "plugins": [
+    {
+      "name": "kwav",
+      "source": "./",
+      "description": "Audit a project's security, performance, code, tests, database, UI, SEO, infra, SDLC, privacy, and docs. Reports only, never changes code."
+    }
+  ]
+}

@@ -4,7 +4,7 @@ dist/
 
 # Test reports
 docs/kwav/
-kwav/examples/test-project/docs/
+skills/kwav/examples/test-project/docs/
 
 # Personal notes
 kwav-pb.md

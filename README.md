@@ -1,38 +1,104 @@
 # kwav · Karsa Wave Audit
 
-[Bahasa Indonesia](README.id.md)
+[![check](https://github.com/karsawave/kwav/actions/workflows/check.yml/badge.svg)](https://github.com/karsawave/kwav/actions/workflows/check.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-An Agent Skill that audits software projects: security (OWASP), performance, code quality, tests, database, UI, SEO, infra, SDLC, privacy (Indonesian PDP Law), and documentation. It only writes reports. kwav never changes your code.
+**English** · [Bahasa Indonesia](README.id.md)
 
-Follows the [Agent Skills](https://agentskills.io/specification) format.
+kwav is an Agent Skill that audits a software project and writes a report: security (OWASP), performance, code quality, tests, database, UI, SEO, infra, SDLC, privacy (Indonesian PDP Law), and documentation. Every finding points to a file and line, with evidence, impact, a quick mitigation, and a permanent fix. kwav never changes your code.
+
+## Contents
+
+- [What a report looks like](#what-a-report-looks-like)
+- [Install](#install)
+- [Usage](#usage)
+- [Which projects it fits](#which-projects-it-fits)
+- [Config](#config)
+- [Updating](#updating)
+- [Contributing](#contributing)
+
+## What a report looks like
+
+An excerpt from `/kwav all` on the [test project](skills/kwav/examples/test-project/) (full report: [sample-report.md](skills/kwav/examples/test-project/sample-report.md)):
+
+```
+kwav · Karsa Wave Audit · all · test-project
+kwav version: 1.0.0 · Date: 2026-12-07 · Mode: full
+
+Summary: 🔴 3 · 🟠 3 · 🟡 8 · 🔵 2
+
+🔴 [CRITICAL] SQL injection in order search
+Module: security, db
+Location: orders.php:13
+Evidence:
+    $q = $_GET['q'] ?? '';
+    $sql = "SELECT * FROM orders WHERE user_id = $userId AND status LIKE '%" . $q . "%'";
+    $orders = db()->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+Impact: Any logged-in user can read or modify any table (other users' orders, invoices, users) with a crafted `q`.
+Quick mitigation: Remove the `q` filter until the query is parameterized.
+Permanent fix: `prepare('SELECT ... WHERE user_id = ? AND status LIKE ?')` and bind `'%' . $q . '%'` (concept, verify for your framework).
+```
 
 ## Install
 
-Claude Code (user level):
+### Claude Code (plugin)
+
+```
+/plugin marketplace add karsawave/kwav
+/plugin install kwav@kwav
+```
+
+### Other agents
+
+Copy the `skills/kwav` folder into the folder your agent reads:
 
 ```bash
 git clone https://github.com/karsawave/kwav.git
-cp -r kwav/kwav ~/.claude/skills/kwav
+mkdir -p ~/.agents/skills
+cp -r kwav/skills/kwav ~/.agents/skills/
 ```
 
-Project level: copy the `kwav/` folder to `.claude/skills/kwav` in your project.
+| Agent | Personal folder | Project folder |
+|---|---|---|
+| Claude Code (without plugin) | `~/.claude/skills/` | `.claude/skills/` |
+| Codex | `~/.agents/skills/` | `.agents/skills/` |
+| GitHub Copilot (VS Code) | `~/.agents/skills/`, `~/.copilot/skills/` | `.agents/skills/`, `.github/skills/` |
+| Cursor | `~/.agents/skills/`, `~/.cursor/skills/` | `.agents/skills/`, `.cursor/skills/` |
+| Gemini CLI | `~/.agents/skills/`, `~/.gemini/skills/` | `.agents/skills/`, `.gemini/skills/` |
 
-Claude.ai: download `kwav.skill` from Releases and upload it in Skills settings.
+Gemini CLI can install straight from GitHub: `gemini skills install https://github.com/karsawave/kwav.git --path skills/kwav`.
+
+### Claude.ai
+
+Download `kwav.skill` from [Releases](https://github.com/karsawave/kwav/releases) and upload it in Settings, Skills.
 
 ## Usage
 
 ```
 /kwav                     list commands
-/kwav security            audit one module
+/kwav all                 every relevant module, one report
+/kwav security            one module
 /kwav security diff       only files changed according to git
-/kwav seo private         SEO check for an internal site (anti-indexing)
-/kwav all                 every relevant module
-/kwav docs generate       generate docs into docs/
+/kwav seo private         SEO for an internal site (keep it out of search)
+/kwav docs generate       write README, architecture, API, ERD, runbook into docs/
 ```
 
 Modules: `system`, `security`, `performance`, `code`, `test`, `db`, `ui`, `seo`, `infra`, `sdlc`, `privacy`, `docs`, plus `guide` and `all`.
 
+Plain requests work too: "audit the security of this project", "check this PR's changes for performance problems".
+
 Reports are written in your language (English or Indonesian) and saved to `docs/kwav/<module>-<YYYY-MM-DD>.md`.
+
+## Which projects it fits
+
+kwav reads source code and config files. It does not scan a running server.
+
+| Project | What to expect |
+|---|---|
+| CodeIgniter 4, Laravel, NestJS, Astro, Flutter, Electron | fixes use the framework's own features |
+| Other languages and frameworks | full audit, fixes marked "concept, verify for your framework" |
+| Server state (firewall, SSH, backups, HTTPS) | checked only if config is in the repo, otherwise listed under "Not checked" |
+| Performance | finds causes in code; real numbers need your measurements (kwav gives the commands) |
 
 ## Config
 
@@ -49,21 +115,23 @@ Optional `.kwav.json` at the project root:
 }
 ```
 
-## Structure
+## Updating
+
+The version in use is `version` in `skills/kwav/SKILL.md`; compare it with [Releases](https://github.com/karsawave/kwav/releases).
+
+- Plugin: `/plugin marketplace update kwav`, then update kwav from `/plugin` and start a new session.
+- Copied folder: `git pull` in your clone and copy `skills/kwav` over the old folder.
+
+## Contributing
 
 ```
-kwav/
-├── SKILL.md      router, flow, rules
-├── modules/      checklist per module
-├── stacks/       CI4, Laravel, NestJS, Astro, Flutter, Electron
-├── templates/    report format and config examples
-└── examples/     test project with EXPECTED.md
+skills/kwav/          the skill: SKILL.md, modules, stacks, templates, test project
+.claude-plugin/       Claude Code plugin manifests
+.github/workflows/    checks on every push, release on every v* tag
 ```
 
-## Testing
-
-Run `/kwav all` in `kwav/examples/test-project/` and compare with `EXPECTED.md`.
+To test a change, run `/kwav all` in `skills/kwav/examples/test-project/` and compare with its `EXPECTED.md`: every required finding must appear, and no false ones. Keep `version` in `SKILL.md` and `.claude-plugin/plugin.json` in sync.
 
 ## License
 
-MIT
+[MIT](LICENSE)

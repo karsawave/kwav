@@ -1,23 +1,65 @@
 # kwav · Karsa Wave Audit
 
-[English](README.md)
+[![check](https://github.com/karsawave/kwav/actions/workflows/check.yml/badge.svg)](https://github.com/karsawave/kwav/actions/workflows/check.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Agent Skill untuk mengaudit proyek software: security (OWASP), performa, kualitas kode, test, database, UI, SEO, infra, SDLC, privasi (UU PDP), dan dokumentasi. kwav hanya menulis laporan dan tidak pernah mengubah kode.
+[English](README.md) · **Bahasa Indonesia**
 
-Mengikuti format [Agent Skills](https://agentskills.io/specification).
+kwav adalah Agent Skill yang mengaudit proyek software dan menulis laporan: security (OWASP), performa, kualitas kode, test, database, UI, SEO, infra, SDLC, privasi (UU PDP), dan dokumentasi. Setiap temuan menunjuk ke file dan baris, lengkap dengan bukti, dampak, mitigasi cepat, dan solusi permanen. kwav tidak pernah mengubah kode.
+
+## Isi
+
+- [Contoh laporan](#contoh-laporan)
+- [Pasang](#pasang)
+- [Pakai](#pakai)
+- [Cocok untuk proyek apa](#cocok-untuk-proyek-apa)
+- [Konfigurasi](#konfigurasi)
+- [Update](#update)
+
+## Contoh laporan
+
+Potongan hasil `/kwav all` di [proyek uji](skills/kwav/examples/test-project/) (laporan lengkap berbahasa Inggris: [sample-report.md](skills/kwav/examples/test-project/sample-report.md)). Kalau Anda menulis dalam Bahasa Indonesia, laporannya ditulis dalam Bahasa Indonesia dengan label Lokasi, Bukti, Dampak, Mitigasi cepat, dan Solusi permanen.
+
+```
+🔴 [CRITICAL] SQL injection in order search
+Module: security, db
+Location: orders.php:13
+Evidence:
+    $sql = "SELECT * FROM orders WHERE user_id = $userId AND status LIKE '%" . $q . "%'";
+Impact: Any logged-in user can read or modify any table (other users' orders, invoices, users) with a crafted `q`.
+Permanent fix: `prepare('SELECT ... WHERE user_id = ? AND status LIKE ?')` and bind `'%' . $q . '%'`.
+```
 
 ## Pasang
 
-Claude Code (level user):
+### Claude Code (plugin)
+
+```
+/plugin marketplace add karsawave/kwav
+/plugin install kwav@kwav
+```
+
+### Agent lain
+
+Salin folder `skills/kwav` ke folder yang dibaca agent Anda:
 
 ```bash
 git clone https://github.com/karsawave/kwav.git
-cp -r kwav/kwav ~/.claude/skills/kwav
+mkdir -p ~/.agents/skills
+cp -r kwav/skills/kwav ~/.agents/skills/
 ```
 
-Level proyek: salin folder `kwav/` ke `.claude/skills/kwav` di proyek.
+| Agent | Folder pribadi | Folder proyek |
+|---|---|---|
+| Claude Code (tanpa plugin) | `~/.claude/skills/` | `.claude/skills/` |
+| Codex | `~/.agents/skills/` | `.agents/skills/` |
+| GitHub Copilot (VS Code) | `~/.agents/skills/`, `~/.copilot/skills/` | `.agents/skills/`, `.github/skills/` |
+| Cursor | `~/.agents/skills/`, `~/.cursor/skills/` | `.agents/skills/`, `.cursor/skills/` |
+| Gemini CLI | `~/.agents/skills/`, `~/.gemini/skills/` | `.agents/skills/`, `.gemini/skills/` |
 
-Claude.ai: unduh `kwav.skill` dari halaman Releases lalu unggah di pengaturan Skills.
+### Claude.ai
+
+Unduh `kwav.skill` dari [Releases](https://github.com/karsawave/kwav/releases) lalu unggah di Settings, Skills.
 
 ## Pakai
 
@@ -25,11 +67,11 @@ Perintah resmi berbahasa Inggris. Alias Bahasa Indonesia juga bisa dipakai.
 
 ```
 /kwav                     daftar perintah
-/kwav security            audit satu modul
+/kwav all                 semua modul relevan, satu laporan
+/kwav security            satu modul
 /kwav security diff       hanya file yang berubah menurut git
-/kwav seo privat          cek SEO untuk situs internal (anti indeks)
-/kwav all                 semua modul relevan
-/kwav docs buat           generator dokumentasi ke docs/
+/kwav seo privat          SEO untuk situs internal (jangan sampai terindeks)
+/kwav docs buat           tulis README, arsitektur, API, ERD, runbook ke docs/
 ```
 
 | Resmi | Alias |
@@ -41,7 +83,20 @@ Perintah resmi berbahasa Inggris. Alias Bahasa Indonesia juga bisa dipakai.
 | `docs generate` | `docs buat` |
 | `public` / `private` | `publik` / `privat` |
 
-Laporan ditulis dalam bahasa yang Anda pakai. Kalau Anda menulis dalam Bahasa Indonesia, laporannya juga berbahasa Indonesia. Laporan disimpan di `docs/kwav/<modul>-<YYYY-MM-DD>.md`.
+Permintaan biasa juga bisa: "audit keamanan proyek ini", "cek perubahan di PR ini dari sisi performa".
+
+Laporan disimpan di `docs/kwav/<modul>-<YYYY-MM-DD>.md`.
+
+## Cocok untuk proyek apa
+
+kwav membaca kode dan file konfigurasi. kwav tidak memindai server yang sedang berjalan.
+
+| Proyek | Yang bisa diharapkan |
+|---|---|
+| CodeIgniter 4, Laravel, NestJS, Astro, Flutter, Electron | solusi memakai fitur bawaan framework |
+| Bahasa dan framework lain | audit tetap penuh, solusi ditandai "konsep, verifikasi sesuai framework" |
+| Kondisi server (firewall, SSH, backup, HTTPS) | dicek hanya kalau konfigurasinya ada di repo, selain itu masuk "Tidak dicek" |
+| Performa | menemukan penyebab di kode, angka nyata butuh pengukuran Anda (kwav memberi perintahnya) |
 
 ## Konfigurasi
 
@@ -58,10 +113,13 @@ Laporan ditulis dalam bahasa yang Anda pakai. Kalau Anda menulis dalam Bahasa In
 }
 ```
 
-## Uji
+## Update
 
-Jalankan `/kwav all` di `kwav/examples/test-project/` lalu bandingkan dengan `EXPECTED.md`.
+Versi yang terpasang ada di `version` pada `skills/kwav/SKILL.md`. Bandingkan dengan [Releases](https://github.com/karsawave/kwav/releases).
+
+- Plugin: `/plugin marketplace update kwav`, lalu update kwav dari `/plugin` dan mulai sesi baru.
+- Folder salinan: `git pull` di clone Anda, lalu salin ulang `skills/kwav` menimpa folder lama.
 
 ## Lisensi
 
-MIT
+[MIT](LICENSE)
