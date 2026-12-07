@@ -1,0 +1,38 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version in SKILL.md matches the tag
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          grep -q "version: \"$tag\"" kwav/SKILL.md || { echo "SKILL.md version does not match tag $tag"; exit 1; }
+
+      - name: Build kwav.skill
+        run: |
+          mkdir -p dist
+          zip -rq dist/kwav.skill kwav -x 'kwav/examples/*/docs/*'
+          unzip -l dist/kwav.skill | head -n 5
+
+      - name: Release notes from CHANGELOG
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          awk -v v="$tag" '/^## /{p = index($0, v) > 0; next} p' kwav/CHANGELOG.md > notes.md
+          cat notes.md
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/kwav.skill \
+            --title "kwav $GITHUB_REF_NAME" --notes-file notes.md
