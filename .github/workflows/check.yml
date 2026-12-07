@@ -9,7 +9,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Banned typography (em dash, en dash, ellipsis, curly quotes)
         run: |
@@ -39,7 +39,7 @@ jobs:
           echo "SKILL.md $skill, plugin.json $plugin"
           test "$skill" = "$plugin"
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
