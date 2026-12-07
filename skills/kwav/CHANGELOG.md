@@ -1,5 +1,9 @@
 # Changelog
 
+## kwav (Karsa Wave Audit) 1.3.0 · 2026-12-07
+- `/kwav gate [target]` (alias `gerbang`) hands off to the kvgate skill for a merge/deploy verdict
+- README: when to use kwav and when to use kvgate
+
 ## kwav (Karsa Wave Audit) 1.2.2 · 2026-12-07
 - Comparison reads previous reports in either language (`Lokasi:`, `[baru]`/`[masih]`)
 - A bare command with an Indonesian alias gets an Indonesian report

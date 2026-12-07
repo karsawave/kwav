@@ -75,7 +75,10 @@ Perintah resmi berbahasa Inggris. Alias Bahasa Indonesia juga bisa dipakai.
 /kwav security diff       hanya file yang berubah menurut git
 /kwav seo privat          SEO untuk situs internal (jangan sampai terindeks)
 /kwav docs buat           tulis README, arsitektur, API, ERD, runbook ke docs/
+/kwav gerbang main        gerbang merge dengan verdict, lewat kvgate
 ```
+
+`/kwav gate` (alias `gerbang`) menyerahkan pekerjaan ke [kvgate](https://github.com/karsawave/kvgate), yang dipasang terpisah. Pakai kwav untuk audit berkala seluruh proyek, dan kvgate sebelum merge atau deploy: kvgate memeriksa diff, menjalankan test dan linter dengan aman, lalu menjawab BLOCK, FIX BEFORE MERGE, atau OK WITH NOTES.
 
 | Resmi | Alias |
 |---|---|
@@ -85,6 +88,7 @@ Perintah resmi berbahasa Inggris. Alias Bahasa Indonesia juga bisa dipakai.
 | `privacy` | `privasi` |
 | `docs generate` | `docs buat` |
 | `public` / `private` | `publik` / `privat` |
+| `gate` | `gerbang` |
 
 Permintaan biasa juga bisa: "audit keamanan proyek ini", "cek perubahan di PR ini dari sisi performa".
 

@@ -81,9 +81,12 @@ Download `kwav.skill` from [Releases](https://github.com/karsawave/kwav/releases
 /kwav security diff       only files changed according to git
 /kwav seo private         SEO for an internal site (keep it out of search)
 /kwav docs generate       write README, architecture, API, ERD, runbook into docs/
+/kwav gate main           merge gate with a verdict, via kvgate
 ```
 
-Modules: `system`, `security`, `performance`, `code`, `test`, `db`, `ui`, `seo`, `infra`, `sdlc`, `privacy`, `docs`, plus `guide` and `all`.
+Modules: `system`, `security`, `performance`, `code`, `test`, `db`, `ui`, `seo`, `infra`, `sdlc`, `privacy`, `docs`, plus `guide`, `gate`, and `all`.
+
+`/kwav gate` hands off to [kvgate](https://github.com/karsawave/kvgate) (install it separately). Use kwav for periodic audits of the whole project, and kvgate before a merge or deploy: it checks the diff, runs tests and linters safely, and answers BLOCK, FIX BEFORE MERGE, or OK WITH NOTES.
 
 Plain requests work too: "audit the security of this project", "check this PR's changes for performance problems".
 

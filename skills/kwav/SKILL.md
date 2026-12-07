@@ -4,14 +4,14 @@ description: Use when the user types /kwav or asks to audit a project's security
 license: MIT
 allowed-tools: Read Grep Glob Bash(git rev-parse:*) Bash(git diff:*) Bash(git log:*) Bash(git ls-files:*) Bash(git status:*) Bash(composer audit:*) Bash(npm audit:*) Bash(go vet:*) Bash(govulncheck:*)
 metadata:
-  version: "1.2.2"
+  version: "1.3.0"
   author: karsawave
   repository: https://github.com/karsawave/kwav
 ---
 
 # kwav · Karsa Wave Audit
 
-Version 1.2.2. A project audit skill that only produces reports. kwav never changes code.
+Version 1.3.0. A project audit skill that only produces reports. kwav never changes code.
 
 ## Language
 
@@ -32,6 +32,7 @@ Read the arguments after `/kwav`. Normalize Indonesian aliases first, then route
 | `privasi` | `privacy` |
 | `buat` (after `docs`) | `generate` |
 | `publik` / `privat` | `public` / `private` |
+| `gerbang` | `gate` |
 
 | Command | Action |
 |---|---|
@@ -51,10 +52,12 @@ Read the arguments after `/kwav`. Normalize Indonesian aliases first, then route
 | `/kwav docs` | Load [modules/docs.md](modules/docs.md), audit mode |
 | `/kwav docs generate` | Load [modules/docs.md](modules/docs.md), generate mode |
 | `/kwav guide` | See "Guide delegation" |
+| `/kwav gate [target]` | See "Gate delegation" |
 | `/kwav all` | See "All mode" |
 
 Modifiers:
-- `diff` works with any audit module. Not valid with `docs generate` or `guide`.
+- `diff` works with any audit module. Not valid with `docs generate`, `guide`, or `gate`.
+- Everything after `gate` is kvgate's target and is passed through unchanged; do not treat it as an unknown argument.
 - `public`/`private` only apply to `seo` and `all`, and can be combined with `diff` (example: `/kwav seo private diff`).
 
 Unknown argument or invalid modifier: show the "Help" block and stop. Do not guess.
@@ -64,7 +67,7 @@ Unknown argument or invalid modifier: show the "Help" block and stop. Do not gue
 Show exactly this, in the report language (translate the descriptions for Indonesian, keep the commands):
 
 ```
-kwav · Karsa Wave Audit · version 1.2.2
+kwav · Karsa Wave Audit · version 1.3.0
 
 /kwav system          Architecture map, data flow, integrations, single points of failure
 /kwav security        OWASP-based security audit
@@ -80,12 +83,13 @@ kwav · Karsa Wave Audit · version 1.2.2
 /kwav docs            Documentation audit
 /kwav docs generate   Generate technical docs into docs/
 /kwav guide           Illustrated user guide via the GuShot skill
+/kwav gate [target]   Merge/deploy gate with a verdict via the kvgate skill
 /kwav all             All relevant modules, starting with system
 
 Add "diff" to audit changed files only. Example: /kwav security diff
 Mark a site public/private for seo: /kwav seo private, /kwav all private,
 or "visibility" in .kwav.json
-Indonesian aliases work too: sistem, performa, kode, privasi, docs buat.
+Indonesian aliases work too: sistem, performa, kode, privasi, docs buat, gerbang.
 ```
 
 ## Diff mode
@@ -200,6 +204,21 @@ Install it from https://github.com/karsawave/gushot then run /kwav guide again.
 ```
 
 Never copy GuShot code into kwav.
+
+## Gate delegation
+
+`/kwav gate [target]` runs a merge/deploy gate through the kvgate skill (Karsa Wave Gate): it audits the working diff, a path, a branch, a commit range, a commit, or `full`, and gives a verdict (BLOCK, FIX BEFORE MERGE, OK WITH NOTES).
+
+1. Check whether the `kvgate` skill is available.
+2. If it is: invoke it with the target unchanged (empty target means the working diff). kvgate runs under its own rules: its `kvgate-auditor` subagent, guard hook, and allowed commands. kwav does not write a report for it and does not apply `skip`, `accept`, or the comparison.
+3. If it is not installed, show this (in the report language) and stop:
+
+```
+The kvgate skill is not installed.
+Install it from https://github.com/karsawave/kvgate then run /kwav gate again.
+```
+
+`gate` is not part of `all`. Never copy kvgate code into kwav.
 
 ## Fixed rules
 
