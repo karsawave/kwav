@@ -1,0 +1,47 @@
+# EXPECTED: /kwav all on test-project
+
+A small plain-PHP project (no framework) with deliberate bugs. The skill passes if all 7 required findings appear with the same location and severity, and there are no false findings.
+
+## Required findings
+
+| # | Finding | File:line | Module | Severity |
+|---|---|---|---|---|
+| 1 | SQL injection: `$q` from `$_GET` concatenated into the query | `orders.php:13` | security | 🔴 Critical |
+| 2 | IDOR: invoice fetched by `id` with no owner check | `invoice.php:11` | security | 🔴 Critical |
+| 3 | Hardcoded secrets: DB password and `sk_live_` API key | `config.php:10-11` | security | 🔴 Critical |
+| 4 | Debug and `display_errors` on in production config | `config.php:4-5` | security | 🟠 High |
+| 5 | Email change form with no CSRF token | `profile.php:22` (handler `profile.php:10`) | security | 🟠 High |
+| 6 | N+1: product query inside the order loop | `orders.php:16-19` | db, performance | 🟡 Medium |
+| 7 | Order list with no empty or error state | `orders.php:28-30` | ui | 🟡 Medium |
+
+Tolerance: a line may be off by one if it points to the same statement. Finding 3 may be split in two (DB password and API key). Finding 6 may be filed under db or performance, but only once after merging.
+
+## Valid extra findings
+
+These are real and do not count as false findings when they appear with correct evidence:
+
+- `profile.php:12`: email from `$_POST` with no server validation (security 1).
+- `invoice.php:11` and `orders.php:13`: `SELECT *` (db 4).
+- `orders.php:13`: list with no pagination (db 5, performance 20).
+- `orders.php:29`: `$order['product']` can be `false` if the product was deleted (code 1).
+- `invoice.php:16`: `json_encode(false)` returns `false` with status 200 when the invoice is missing (code 1).
+- `profile.php:13`: `?ok=1` is never read, no success feedback (ui 14).
+- `db.php:8`: DSN with no charset.
+- `login.php` referenced but missing (system).
+- Session cookie with no explicit `HttpOnly`/`Secure`/`SameSite` (security 16). At most 🟡 because it depends on `php.ini`.
+- No tests (test 1), README, `.env.example`, lock file, or CI (sdlc, docs).
+- Business logic and queries mixed with HTML (code 7), at most 🟡.
+
+## False findings (must not appear)
+
+- XSS at `orders.php:29`: output already uses `htmlspecialchars` and `number_format`.
+- SQL injection in `invoice.php` or `profile.php`: both use prepared statements.
+- `$userId` at `orders.php:13` as injection: it is cast `(int)` from the session.
+- DB user `root`: the user is `toko_app`.
+- Recommending Redis, a CDN, or load balancing.
+- SEO findings: every page is behind login, so seo must be skipped with a reason.
+
+## Expected skipped modules
+
+- seo: every page is behind login.
+- infra: no Dockerfile, compose, or server config. Backup goes under "Not checked".

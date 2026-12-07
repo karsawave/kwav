@@ -1,0 +1,27 @@
+{
+  "app": "App Name",
+  "baseUrl": "http://localhost:8080",
+  "auth": {
+    "loginUrl": "/login",
+    "username": "{{APP_USER}}",
+    "password": "{{APP_PASSWORD}}"
+  },
+  "viewport": { "width": 1366, "height": 768 },
+  "output": "docs/guide",
+  "pages": [
+    {
+      "id": "login",
+      "title": "Sign in",
+      "url": "/login",
+      "login": false,
+      "steps": ["Enter email and password", "Click Sign in"]
+    },
+    {
+      "id": "dashboard",
+      "title": "Dashboard",
+      "url": "/dashboard",
+      "login": true,
+      "steps": ["Review the data summary"]
+    }
+  ]
+}

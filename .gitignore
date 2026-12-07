@@ -1,0 +1,17 @@
+# Release packages, uploaded to GitHub Releases
+*.skill
+dist/
+
+# Test reports
+docs/kwav/
+kwav/examples/test-project/docs/
+
+# Personal notes
+kwav-prompt-builder.md
+
+# Local Claude settings
+.claude/settings.local.json
+
+.DS_Store
+Thumbs.db
+kwav-pb.md

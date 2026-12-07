@@ -1,0 +1,8 @@
+{
+  "skip": [],
+  "visibility": "public",
+  "language": "en",
+  "stack": "laravel",
+  "ignore": ["vendor/", "node_modules/", "dist/", "storage/"],
+  "reports": "docs/kwav"
+}
