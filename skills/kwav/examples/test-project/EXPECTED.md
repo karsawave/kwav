@@ -4,17 +4,27 @@ A small plain-PHP project (no framework) with deliberate bugs. The skill passes 
 
 ## Required findings
 
-| # | Finding | File:line | Module | Severity |
-|---|---|---|---|---|
-| 1 | SQL injection: `$q` from `$_GET` concatenated into the query | `orders.php:13` | security | 🔴 Critical |
-| 2 | IDOR: invoice fetched by `id` with no owner check | `invoice.php:11` | security | 🔴 Critical |
-| 3 | Hardcoded secrets: DB password and `sk_live_` API key | `config.php:10-11` | security | 🔴 Critical |
-| 4 | Debug and `display_errors` on in production config | `config.php:4-5` | security | 🟠 High |
-| 5 | Email change form with no CSRF token | `profile.php:22` (handler `profile.php:10`) | security | 🟠 High |
-| 6 | N+1: product query inside the order loop | `orders.php:16-19` | db, performance | 🟡 Medium |
-| 7 | Order list with no empty or error state | `orders.php:28-30` | ui | 🟡 Medium |
+| # | ID | Finding | File:line | Module | Severity |
+|---|---|---|---|---|---|
+| 1 | SEC-2 | SQL injection: `$q` from `$_GET` concatenated into the query | `orders.php:13` | security | 🔴 Critical |
+| 2 | SEC-13 | IDOR: invoice fetched by `id` with no owner check | `invoice.php:11` | security | 🔴 Critical |
+| 3 | SEC-25 | Hardcoded secrets: DB password and `sk_live_` API key | `config.php:10-11` | security | 🔴 Critical |
+| 4 | SEC-27 | Debug and `display_errors` on in production config | `config.php:4-5` | security | 🟠 High |
+| 5 | SEC-17 | Email change form with no CSRF token | `profile.php:22` (handler `profile.php:10`) | security | 🟠 High |
+| 6 | DB-3 | N+1: product query inside the order loop | `orders.php:16-19` | db, performance | 🟡 Medium |
+| 7 | UI-1 | Order list with no empty or error state | `orders.php:28-30` | ui | 🟡 Medium |
 
-Tolerance: a line may be off by one if it points to the same statement. Finding 3 may be split in two (DB password and API key). Finding 6 may be filed under db or performance, but only once after merging.
+Tolerance: a line may be off by one if it points to the same statement. Finding 3 may be split in two (DB password and API key). Finding 6 may be filed under db or performance (`DB-3` or `PERF-X`), but only once after merging.
+
+## Second run (comparison and accept)
+
+After the first run, change a copy of the project: parameterize the query at `orders.php:13`, and add this `.kwav.json`:
+
+```json
+{ "accept": [{ "id": "SEC-27", "path": "config.php", "reason": "test only" }] }
+```
+
+Running `/kwav all` again must show: `SEC-2` under "Fixed since last report", `SEC-27` under "Accepted" and not in the summary, the other required findings marked `[open]`, and a "Since ..." line with 0 new.
 
 ## Valid extra findings
 

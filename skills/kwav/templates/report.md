@@ -6,7 +6,7 @@ Copy the structure below and replace everything in `<...>`. Drop sections that d
 
 ```
 kwav · Karsa Wave Audit · <module> · <project name>
-kwav version: 1.0.1 · Date: <YYYY-MM-DD> · Mode: full | diff
+kwav version: 1.1.0 · Date: <YYYY-MM-DD> · Mode: full | diff
 Detected stack: <language, framework, app type>
 Skipped modules: <module: one-line reason> (drop this line if none)
 
@@ -16,8 +16,9 @@ Status per module (all only)
 | system | ✅ / has findings / ⚪ skipped | 0 | 0 | 0 | 0 |
 
 Summary: 🔴 <n> · 🟠 <n> · 🟡 <n> · 🔵 <n>
+Since <previous report file>: <n> new · <n> still open · <n> fixed (drop this line if there is no previous report)
 
-**🔴 [CRITICAL] <finding title>**
+**🔴 [CRITICAL] SEC-2 <finding title>** [new]
 Module: <module> (all only, may list several)
 Location: <path/file>:<line>
 Evidence:
@@ -26,22 +27,30 @@ Impact: <what can happen>
 Quick mitigation: <temporary step>
 Permanent fix: <the proper fix, using the stack's built-in features>
 
-**🟠 [HIGH] <finding title>**
+**🟠 [HIGH] <ID> <finding title>** [open]
 ...
 
-**🟡 [MEDIUM] <finding title>**
+**🟡 [MEDIUM] <ID> <finding title>**
 ...
 
-**🔵 [LOW] <finding title>**
+**🔵 [LOW] <ID> <finding title>**
 ...
+
+Fixed since last report
+✅ <ID> <finding title> (<path/file>)
+
+Accepted
+- <ID> <path/file>: <reason> (until <YYYY-MM-DD>)
 
 Not checked
 ⚪ <item> : <reason>
 
 Fix order
-1. <finding title>
-2. <finding title>
+1. <ID> <finding title>
+2. <ID> <finding title>
 ```
+
+`[new]`/`[open]` and "Fixed since last report" appear only when a previous report was compared. "Accepted" appears only when `accept` matched something.
 
 ## Indonesian labels
 
@@ -65,6 +74,12 @@ Use the same structure with these labels when the report language is Indonesian.
 | Permanent fix | Solusi permanen |
 | Not checked | Tidak dicek |
 | Fix order | Urutan perbaikan |
+| Since ...: new · still open · fixed | Sejak ...: baru · masih ada · diperbaiki |
+| [new] / [open] | [baru] / [masih] |
+| Fixed since last report | Diperbaiki sejak laporan terakhir |
+| Accepted | Diterima |
+| until | sampai |
+| acceptance expired | penerimaan kedaluwarsa |
 | concept, verify for your framework | konsep, verifikasi sesuai framework |
 
 ## Notes

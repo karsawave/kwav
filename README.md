@@ -111,9 +111,14 @@ Optional `.kwav.json` at the project root:
   "language": "en",
   "stack": "laravel",
   "ignore": ["vendor/", "node_modules/"],
-  "reports": "docs/kwav"
+  "reports": "docs/kwav",
+  "accept": [
+    { "id": "SEC-27", "path": "config/dev.php", "reason": "dev-only config", "until": "2027-06-30" }
+  ]
 }
 ```
+
+Every finding has an ID from its checklist item (`SEC-13`, `DB-3`). On the next run kwav compares with the previous report and marks findings `[new]` or `[open]`, and lists what was fixed. `accept` keeps a decided risk out of the count; `reason` is required, and after `until` the finding is reported again.
 
 ## Updating
 

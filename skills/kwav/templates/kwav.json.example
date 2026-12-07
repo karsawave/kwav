@@ -4,5 +4,8 @@
   "language": "en",
   "stack": "laravel",
   "ignore": ["vendor/", "node_modules/", "dist/", "storage/"],
-  "reports": "docs/kwav"
+  "reports": "docs/kwav",
+  "accept": [
+    { "id": "SEC-27", "path": "config/dev.php", "reason": "dev-only config, not deployed", "until": "2027-06-30" }
+  ]
 }

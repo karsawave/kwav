@@ -2,15 +2,16 @@
 name: kwav
 description: Use when the user types /kwav or asks to audit a project's security, performance, code quality, tests, database, UI, SEO, infra, SDLC, privacy, or docs (also in Indonesian).
 license: MIT
+allowed-tools: Read Grep Glob Bash(git rev-parse:*) Bash(git diff:*) Bash(git log:*) Bash(git ls-files:*) Bash(git status:*) Bash(composer audit:*) Bash(npm audit:*)
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   author: karsawave
   repository: https://github.com/karsawave/kwav
 ---
 
 # kwav · Karsa Wave Audit
 
-Version 1.0.1. A project audit skill that only produces reports. kwav never changes code.
+Version 1.1.0. A project audit skill that only produces reports. kwav never changes code.
 
 ## Language
 
@@ -63,7 +64,7 @@ Unknown argument or invalid modifier: show the "Help" block and stop. Do not gue
 Show exactly this, in the report language (translate the descriptions for Indonesian, keep the commands):
 
 ```
-kwav · Karsa Wave Audit · version 1.0.1
+kwav · Karsa Wave Audit · version 1.1.0
 
 /kwav system          Architecture map, data flow, integrations, single points of failure
 /kwav security        OWASP-based security audit
@@ -104,6 +105,7 @@ Indonesian aliases work too: sistem, performa, kode, privasi, docs buat.
    - `reports` (alias `laporan`): report folder. Default `docs/kwav`
    - `visibility` (alias `visibilitas`): `public`/`private` (aliases `publik`/`privat`), used by seo
    - `language` (alias `bahasa`): `en`/`id`
+   - `accept` (alias `terima`): accepted risks, see "Accepted risks"
 
    Unknown field: one-line warning, then continue. Example in [templates/kwav.json.example](templates/kwav.json.example).
 2. **Detect context.** Language, framework, app type (web, API, mobile, desktop, CLI), and risky features: upload, public API, admin panel, fetching user-supplied URLs, payment/webhook, self-hosting.
@@ -118,9 +120,59 @@ Indonesian aliases work too: sistem, performa, kode, privasi, docs buat.
    Load only matches. With no match, use general principles and label every permanent fix "concept, verify for your framework".
 4. **Relevance.** Skip irrelevant modules with a one-line reason. Example: "seo skipped: project is an API with no public pages."
 5. **Scope.** Use the tiers in each module file: Required is always checked, "If the feature exists" only when the feature is detected, "Later" is checked last and capped at 🟡 unless there is evidence of large impact.
-6. **Audit.** Read the module file to the end, not just the tier section. Check every in-scope checklist item against every relevant code file. Every finding needs a `path:line` location and code evidence. Read the code; do not infer from file names.
-7. **Anti AI slop self-check.** See below.
-8. **Report.** Write plain Markdown with no HTML escaping (write `>`, not `&gt;`). Show it, then save to `<reports>/<module>-<YYYY-MM-DD>.md`. If the name exists, add `-2`, `-3`, and so on. For `all`, the module name is `all`. Use the official English module name in the file name.
+6. **Audit.** Read the module file to the end, not just the tier section. Check every in-scope checklist item against every relevant code file. Every finding needs a `path:line` location, code evidence, and an ID (see "Finding IDs"). Read the code; do not infer from file names.
+7. **Accepted risks and comparison.** Apply `accept`, then compare with the previous report. See the sections below.
+8. **Anti AI slop self-check.** See below.
+9. **Report.** Write plain Markdown with no HTML escaping (write `>`, not `&gt;`). Show it, then save to `<reports>/<module>-<YYYY-MM-DD>.md`. If the name exists, add `-2`, `-3`, and so on. For `all`, the module name is `all`. Use the official English module name in the file name.
+
+## Finding IDs
+
+Every finding gets `<PREFIX>-<checklist item>` from the module file it comes from:
+
+| Module | Prefix | Examples |
+|---|---|---|
+| system | `SYS` | `SYS-4` |
+| security | `SEC` | `SEC-13`, `SEC-W1` |
+| performance | `PERF` | `PERF-20` |
+| code | `CODE` | `CODE-1` |
+| test | `TEST` | `TEST-1` |
+| db | `DB` | `DB-3` |
+| ui | `UI` | `UI-1` |
+| seo | `SEO` | `SEO-5`, `SEO-P1` |
+| infra | `INFRA` | `INFRA-14` |
+| sdlc | `SDLC` | `SDLC-2` |
+| privacy | `PRIV` | `PRIV-5` |
+| docs | `DOCS` | `DOCS-1` |
+
+- A finding that matches no checklist item uses `<PREFIX>-X`.
+- A merged finding lists every ID it covers in its title (`SEC-27, SEC-42`), first module first.
+- A finding about something missing (no tests, no README) has no line: write `Location: <expected path> (missing)`, for example `README.md (missing)`.
+- The same ID can appear in several files. A finding's identity is **ID + file path**; the line number may move between runs.
+
+## Accepted risks
+
+`accept` in `.kwav.json` lists findings the team has decided to keep:
+
+```json
+"accept": [
+  { "id": "SEC-27", "path": "config/dev.php", "reason": "dev-only config, not deployed", "until": "2027-06-30" }
+]
+```
+
+- `id` and `reason` are required. `path` is optional (without it, the ID is accepted in every file). `until` is optional (`YYYY-MM-DD`).
+- An entry without `reason` is ignored with a one-line warning.
+- A merged finding is accepted only if every ID in it is accepted. Otherwise it stays, with a note "(SEC-27 accepted)".
+- A finding matching an entry is not counted in the summary and not written in full. It is listed in one line under "Accepted".
+- If `until` has passed, the finding is reported normally with "(acceptance expired <date>)" after its title.
+
+## Comparison with the previous report
+
+1. Find the newest report in the reports folder for the same module (`<module>-*.md`, `all` compares with `all`). If there is none, skip this section.
+2. Read its findings (ID and `Location:` path). A report without IDs (kwav 1.0.x) cannot be compared: say so in one line and skip.
+3. Mark every current finding `[new]` or `[open]` after its title, by ID + file path.
+4. A previous finding counts as fixed only if it is missing now **and** its file was in this run's scope (same module ran, file not skipped, in diff mode the file is in the changed set). Otherwise it is neither fixed nor open: leave it out.
+5. A previous finding now covered by `accept` is listed under "Accepted", not as fixed.
+6. Add the comparison line under the summary and the "Fixed since last report" list (see the template).
 
 ## All mode
 
@@ -196,7 +248,7 @@ Typography:
 
 ### Self-check before output
 
-1. Every finding has a `path:line` location and evidence.
+1. Every finding has an ID, a `path:line` location, and evidence.
 2. No duplicate findings.
 3. No cliches from the lists above.
 4. Scan for em dashes, en dashes, ellipses, and curly quotes. Replace them all.

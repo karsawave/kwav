@@ -109,9 +109,14 @@ kwav membaca kode dan file konfigurasi. kwav tidak memindai server yang sedang b
   "language": "id",
   "stack": "laravel",
   "ignore": ["vendor/", "node_modules/"],
-  "reports": "docs/kwav"
+  "reports": "docs/kwav",
+  "accept": [
+    { "id": "SEC-27", "path": "config/dev.php", "reason": "config khusus dev", "until": "2027-06-30" }
+  ]
 }
 ```
+
+Setiap temuan punya ID dari nomor checklist-nya (`SEC-13`, `DB-3`). Saat audit berikutnya, kwav membandingkan dengan laporan sebelumnya, menandai temuan `[baru]` atau `[masih]`, dan mendaftar yang sudah diperbaiki. `accept` (alias `terima`) mengeluarkan risiko yang sudah diputuskan dari hitungan. `reason` wajib diisi, dan setelah tanggal `until` lewat temuannya dilaporkan lagi.
 
 ## Update
 

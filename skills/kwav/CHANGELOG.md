@@ -1,5 +1,11 @@
 # Changelog
 
+## kwav (Karsa Wave Audit) 1.1.0 · 2026-12-07
+- Finding IDs from checklist numbers (`SEC-13`, `DB-3`, `UI-1`)
+- Comparison with the previous report: `[new]`/`[open]` per finding, "Fixed since last report", and a summary line
+- `accept` in `.kwav.json` (alias `terima`) for accepted risks, with a required reason and an optional `until` date
+- `allowed-tools` pre-approves read-only tools and commands; writing reports still asks
+
 ## kwav (Karsa Wave Audit) 1.0.1 · 2026-12-07
 - Claude Code plugin: `/plugin marketplace add karsawave/kwav`, then `/plugin install kwav@kwav`
 - Skill moved to `skills/kwav/` (standard layout for plugins and other agents)
