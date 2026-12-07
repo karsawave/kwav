@@ -1,6 +1,6 @@
 {
   "name": "kwav",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Audit a project's security, performance, code, tests, database, UI, SEO, infra, SDLC, privacy, and docs. Reports only, never changes code.",
   "author": { "name": "Roma" },
   "license": "MIT",

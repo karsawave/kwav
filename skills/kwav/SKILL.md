@@ -4,18 +4,18 @@ description: Use when the user types /kwav or asks to audit a project's security
 license: MIT
 allowed-tools: Read Grep Glob Bash(git rev-parse:*) Bash(git diff:*) Bash(git log:*) Bash(git ls-files:*) Bash(git status:*) Bash(composer audit:*) Bash(npm audit:*) Bash(go vet:*) Bash(govulncheck:*)
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
   author: karsawave
   repository: https://github.com/karsawave/kwav
 ---
 
 # kwav · Karsa Wave Audit
 
-Version 1.2.1. A project audit skill that only produces reports. kwav never changes code.
+Version 1.2.2. A project audit skill that only produces reports. kwav never changes code.
 
 ## Language
 
-- Report language follows the user's language: English by default, Indonesian if the user writes in Indonesian.
+- Report language follows the user's language: English by default, Indonesian if the user writes in Indonesian. A bare command with an Indonesian alias (`/kwav performa`, `/kwav seo privat`) counts as Indonesian.
 - `language` in `.kwav.json` (`"en"` or `"id"`) locks it.
 - Technical terms stay in English in both languages (N+1, IDOR, CSRF, SSR).
 - Report labels for each language are in [templates/report.md](templates/report.md).
@@ -64,7 +64,7 @@ Unknown argument or invalid modifier: show the "Help" block and stop. Do not gue
 Show exactly this, in the report language (translate the descriptions for Indonesian, keep the commands):
 
 ```
-kwav · Karsa Wave Audit · version 1.2.1
+kwav · Karsa Wave Audit · version 1.2.2
 
 /kwav system          Architecture map, data flow, integrations, single points of failure
 /kwav security        OWASP-based security audit
@@ -172,7 +172,7 @@ Every finding gets `<PREFIX>-<checklist item>` from the module file it comes fro
 ## Comparison with the previous report
 
 1. Find the newest report in the reports folder for the same module (`<module>-*.md`, `all` compares with `all`). If there is none, skip this section.
-2. Read its findings (ID and `Location:` path). A report without IDs (kwav 1.0.x) cannot be compared: say so in one line and skip.
+2. Read its findings (ID and `Location:` path). The previous report may be in either language: read `Lokasi:` as `Location:` and `[baru]`/`[masih]` as `[new]`/`[open]`. A report without IDs (kwav 1.0.x) cannot be compared: say so in one line and skip.
 3. Mark every current finding `[new]` or `[open]` after its title, by ID + file path.
 4. A previous finding counts as fixed only if it is missing now **and** its file was in this run's scope (same module ran, file not skipped, in diff mode the file is in the changed set). Otherwise it is neither fixed nor open: leave it out.
 5. A previous finding now covered by `accept` is listed under "Accepted", not as fixed.

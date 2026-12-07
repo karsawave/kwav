@@ -1,5 +1,10 @@
 # Changelog
 
+## kwav (Karsa Wave Audit) 1.2.2 · 2026-12-07
+- Comparison reads previous reports in either language (`Lokasi:`, `[baru]`/`[masih]`)
+- A bare command with an Indonesian alias gets an Indonesian report
+- README.id: Gemini CLI install line and a contributing pointer
+
 ## kwav (Karsa Wave Audit) 1.2.1 · 2026-12-07
 - CI: `actions/checkout` and `actions/setup-python` bumped to v7
 

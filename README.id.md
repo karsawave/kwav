@@ -15,6 +15,7 @@ kwav adalah Agent Skill yang mengaudit proyek software dan menulis laporan: secu
 - [Cocok untuk proyek apa](#cocok-untuk-proyek-apa)
 - [Konfigurasi](#konfigurasi)
 - [Update](#update)
+- [Kontribusi](#kontribusi)
 
 ## Contoh laporan
 
@@ -56,6 +57,8 @@ cp -r kwav/skills/kwav ~/.agents/skills/
 | GitHub Copilot (VS Code) | `~/.agents/skills/`, `~/.copilot/skills/` | `.agents/skills/`, `.github/skills/` |
 | Cursor | `~/.agents/skills/`, `~/.cursor/skills/` | `.agents/skills/`, `.cursor/skills/` |
 | Gemini CLI | `~/.agents/skills/`, `~/.gemini/skills/` | `.agents/skills/`, `.gemini/skills/` |
+
+Gemini CLI bisa memasang langsung dari GitHub: `gemini skills install https://github.com/karsawave/kwav.git --path skills/kwav`.
 
 ### Claude.ai
 
@@ -124,6 +127,10 @@ Versi yang terpasang ada di `version` pada `skills/kwav/SKILL.md`. Bandingkan de
 
 - Plugin: `/plugin marketplace update kwav`, lalu update kwav dari `/plugin` dan mulai sesi baru.
 - Folder salinan: `git pull` di clone Anda, lalu salin ulang `skills/kwav` menimpa folder lama.
+
+## Kontribusi
+
+Panduan kontribusi (struktur repo, cara uji, konvensi) ada di bagian [Contributing](README.md#contributing) README berbahasa Inggris. Laporkan temuan palsu lewat [form issue](https://github.com/karsawave/kwav/issues/new/choose).
 
 ## Lisensi
 
