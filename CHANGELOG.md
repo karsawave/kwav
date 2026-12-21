@@ -1,5 +1,8 @@
 # Changelog
 
+## kwav (Karsa Wave Audit) 1.4.1 · 2026-12-21
+- Social preview image for the repository (`.github/social-preview.png`)
+
 ## kwav (Karsa Wave Audit) 1.4.0 · 2026-12-21
 - kwav is the parent for `/kwav guide` and `/kwav gate`: each runs in its own subagent (`gushot-runner`, `kvgate-auditor`) and kwav shows only the result
 - Tutorials in `docs/` (English and Indonesian): first audit, config and accepted risks, gate and guide
