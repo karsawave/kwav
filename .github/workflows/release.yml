@@ -16,7 +16,7 @@ jobs:
       - name: Versions in SKILL.md and plugin.json match the tag
         run: |
           tag="${GITHUB_REF_NAME#v}"
-          grep -q "version: \"$tag\"" skills/kwav/SKILL.md || { echo "SKILL.md version does not match tag $tag"; exit 1; }
+          grep -qF "version: \"$tag\"" skills/kwav/SKILL.md || { echo "SKILL.md version does not match tag $tag"; exit 1; }
           test "$(jq -r .version .claude-plugin/plugin.json)" = "$tag" || { echo "plugin.json version does not match tag $tag"; exit 1; }
 
       - name: Build kwav.skill
@@ -28,7 +28,7 @@ jobs:
       - name: Release notes from CHANGELOG
         run: |
           tag="${GITHUB_REF_NAME#v}"
-          awk -v v="$tag" '/^## /{p = index($0, v) > 0; next} p' skills/kwav/CHANGELOG.md > notes.md
+          awk -v v="$tag" '/^## /{p = 0; for (i = 2; i <= NF; i++) if ($i == v) p = 1; next} p' skills/kwav/CHANGELOG.md > notes.md
           cat notes.md
 
       - name: Publish release

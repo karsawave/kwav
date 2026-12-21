@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -48,5 +51,5 @@ jobs:
 
       - name: Validate with skills-ref
         run: |
-          pip install -q "git+https://github.com/agentskills/agentskills.git#subdirectory=skills-ref"
+          pip install -q "git+https://github.com/agentskills/agentskills.git@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref"
           skills-ref validate ./skills/kwav

@@ -23,7 +23,9 @@ def parse_expected(text):
         if len(cells) < 6 or not re.fullmatch(r"\d+", cells[0]):
             continue
         m = re.search(r"`([^`:]+):(\d+)(?:-(\d+))?`", cells[3])
-        sev = next(v for k, v in SEVERITY.items() if k in cells[5])
+        sev = next((v for k, v in SEVERITY.items() if k in cells[5]), None)
+        if not m or not sev:
+            sys.exit(f"Invalid row in EXPECTED.md (needs `file:line` and a severity emoji): {line.strip()}")
         start, end = int(m.group(2)), int(m.group(3) or m.group(2))
         rows.append({"id": cells[1], "file": m.group(1), "lines": (start - 1, end + 1), "severity": sev})
     return rows
