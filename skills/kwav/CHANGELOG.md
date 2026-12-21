@@ -1,5 +1,8 @@
 # Changelog
 
+## kwav (Karsa Wave Audit) 1.3.1 · 2026-12-21
+- `/kwav guide` hands off to the GuShot skill under its new name `gushot` (was `guide-screenshots`, GuShot 1.10.0)
+
 ## kwav (Karsa Wave Audit) 1.3.0 · 2026-12-07
 - `/kwav gate [target]` (alias `gerbang`) hands off to the kvgate skill for a merge/deploy verdict
 - README: when to use kwav and when to use kvgate
