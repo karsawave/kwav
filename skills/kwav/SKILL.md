@@ -191,9 +191,9 @@ Every finding gets `<PREFIX>-<checklist item>` from the module file it comes fro
 
 ## Guide delegation
 
-`/kwav guide` builds an illustrated user guide through the GuShot skill (`guide-screenshots`).
+`/kwav guide` builds an illustrated user guide through the GuShot skill (`gushot`).
 
-1. Check whether the `guide-screenshots` skill is available.
+1. Check whether the `gushot` skill is available.
 2. If it is: use `gushot.json` at the project root, else `docs/gushot.json` from `/kwav docs generate`. Hand off to that skill.
 3. If there is no `gushot.json` at all, suggest `/kwav docs generate` first and stop.
 4. If the skill is not installed, show this (in the report language) and stop:
