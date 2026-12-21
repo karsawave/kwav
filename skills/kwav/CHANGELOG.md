@@ -1,5 +1,10 @@
 # Changelog
 
+## kwav (Karsa Wave Audit) 1.3.2 · 2026-12-21
+- CI: read-only token for checks, `skills-ref` pinned to a commit
+- Release notes match the exact version heading (1.3.1 no longer picks up 1.3.10)
+- `test/check_report.py` reports a malformed `EXPECTED.md` row instead of crashing
+
 ## kwav (Karsa Wave Audit) 1.3.1 · 2026-12-21
 - `/kwav guide` hands off to the GuShot skill under its new name `gushot` (was `guide-screenshots`, GuShot 1.10.0)
 
