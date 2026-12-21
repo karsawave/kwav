@@ -16,7 +16,7 @@ jobs:
 
       - name: Banned typography (em dash, en dash, ellipsis, curly quotes)
         run: |
-          if grep -rnP '[\x{2014}\x{2013}\x{2026}\x{201C}\x{201D}\x{2018}\x{2019}]' skills .claude-plugin README.md README.id.md; then
+          if grep -rnP '[\x{2014}\x{2013}\x{2026}\x{201C}\x{201D}\x{2018}\x{2019}]' skills .claude-plugin docs README.md README.id.md CHANGELOG.md; then
             echo "Banned characters found. See the anti AI slop rules in skills/kwav/SKILL.md."
             exit 1
           fi

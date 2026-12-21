@@ -28,7 +28,7 @@ jobs:
       - name: Release notes from CHANGELOG
         run: |
           tag="${GITHUB_REF_NAME#v}"
-          awk -v v="$tag" '/^## /{p = 0; for (i = 2; i <= NF; i++) if ($i == v) p = 1; next} p' skills/kwav/CHANGELOG.md > notes.md
+          awk -v v="$tag" '/^## /{p = 0; for (i = 2; i <= NF; i++) if ($i == v) p = 1; next} p' CHANGELOG.md > notes.md
           cat notes.md
 
       - name: Publish release

@@ -189,36 +189,47 @@ Every finding gets `<PREFIX>-<checklist item>` from the module file it comes fro
 3. Merge duplicate findings. If one location hits two modules, write one finding labelled `Module: security, db`.
 4. One report with a per-module status table and a cross-module fix order.
 
+## Parent and subagents
+
+kwav is the parent. `guide` and `gate` run in a subagent with its own context, so browser and audit output never fills the main conversation:
+
+| Command | Skill | Subagent | Returns |
+|---|---|---|---|
+| `/kwav guide` | `gushot` | `gushot-runner` (GuShot plugin) | Short capture summary |
+| `/kwav gate` | `kvgate` | `kvgate-auditor` (kvgate install) | Verdict and findings |
+
+kwav only hands off and relays. It never copies GuShot or kvgate code, never writes their output itself, and does not apply `skip`, `accept`, or the comparison to them. Neither command is part of `all`.
+
+If the agent has no subagents (an agent without the Agent tool), run the skill inline instead and say so in one line.
+
 ## Guide delegation
 
-`/kwav guide` builds an illustrated user guide through the GuShot skill (`gushot`).
+`/kwav guide` builds an illustrated user guide through GuShot.
 
-1. Check whether the `gushot` skill is available.
-2. If it is: use `gushot.json` at the project root, else `docs/gushot.json` from `/kwav docs generate`. Hand off to that skill.
-3. If there is no `gushot.json` at all, suggest `/kwav docs generate` first and stop.
-4. If the skill is not installed, show this (in the report language) and stop:
+1. Check that the `gushot` skill is available. If not, show this (in the report language) and stop:
 
 ```
 The GuShot skill is not installed.
 Install it from https://github.com/karsawave/gushot then run /kwav guide again.
 ```
 
-Never copy GuShot code into kwav.
+2. Find the config: `gushot.json` at the project root, else `docs/gushot.json` from `/kwav docs generate`. If neither exists, suggest `/kwav docs generate` first and stop.
+3. Start the `gushot-runner` subagent with the config path and the report language. If that agent is not installed, start a general-purpose subagent and tell it to use the `gushot` skill and return the same summary.
+4. Show the subagent's summary as is. If it reports failures, add one line with the next step it gave.
 
 ## Gate delegation
 
-`/kwav gate [target]` runs a merge/deploy gate through the kvgate skill (Karsa Wave Gate): it audits the working diff, a path, a branch, a commit range, a commit, or `full`, and gives a verdict (BLOCK, FIX BEFORE MERGE, OK WITH NOTES).
+`/kwav gate [target]` runs a merge/deploy gate through kvgate (Karsa Wave Gate). The target is the working diff (empty), a path, a branch, `a..b`, a commit, or `full`. The verdict is BLOCK, FIX BEFORE MERGE, or OK WITH NOTES.
 
-1. Check whether the `kvgate` skill is available.
-2. If it is: invoke it with the target unchanged (empty target means the working diff). kvgate runs under its own rules: its `kvgate-auditor` subagent, guard hook, and allowed commands. kwav does not write a report for it and does not apply `skip`, `accept`, or the comparison.
-3. If it is not installed, show this (in the report language) and stop:
+1. Check that the `kvgate` skill is available. If not, show this (in the report language) and stop:
 
 ```
 The kvgate skill is not installed.
 Install it from https://github.com/karsawave/kvgate then run /kwav gate again.
 ```
 
-`gate` is not part of `all`. Never copy kvgate code into kwav.
+2. Invoke the `kvgate` skill with the target unchanged. It forks into its own `kvgate-auditor` subagent, under its guard hook and allowed commands.
+3. Show kvgate's report as is. Do not add findings, change the verdict, or write a kwav report for it.
 
 ## Fixed rules
 

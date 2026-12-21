@@ -1,6 +1,7 @@
 # kwav · Karsa Wave Audit
 
 [![check](https://github.com/karsawave/kwav/actions/workflows/check.yml/badge.svg)](https://github.com/karsawave/kwav/actions/workflows/check.yml)
+[![release](https://img.shields.io/github/v/release/karsawave/kwav)](https://github.com/karsawave/kwav/releases)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **English** · [Bahasa Indonesia](README.id.md)
@@ -12,6 +13,8 @@ kwav is an Agent Skill that audits a software project and writes a report: secur
 - [What a report looks like](#what-a-report-looks-like)
 - [Install](#install)
 - [Usage](#usage)
+- [kwav, kvgate, and GuShot](#kwav-kvgate-and-gushot)
+- [Documentation](#documentation)
 - [Which projects it fits](#which-projects-it-fits)
 - [Config](#config)
 - [Updating](#updating)
@@ -86,11 +89,30 @@ Download `kwav.skill` from [Releases](https://github.com/karsawave/kwav/releases
 
 Modules: `system`, `security`, `performance`, `code`, `test`, `db`, `ui`, `seo`, `infra`, `sdlc`, `privacy`, `docs`, plus `guide`, `gate`, and `all`.
 
-`/kwav gate` hands off to [kvgate](https://github.com/karsawave/kvgate) (install it separately). Use kwav for periodic audits of the whole project, and kvgate before a merge or deploy: it checks the diff, runs tests and linters safely, and answers BLOCK, FIX BEFORE MERGE, or OK WITH NOTES.
-
 Plain requests work too: "audit the security of this project", "check this PR's changes for performance problems".
 
 Reports are written in your language (English or Indonesian) and saved to `docs/kwav/<module>-<YYYY-MM-DD>.md`.
+
+## kwav, kvgate, and GuShot
+
+kwav is the parent of two sibling skills. `/kwav gate` and `/kwav guide` hand the job to a subagent that works in its own context and returns only the result, so test runs and browser output stay out of your conversation.
+
+| Command | Skill | Subagent | Returns |
+|---|---|---|---|
+| `/kwav gate [target]` | [kvgate](https://github.com/karsawave/kvgate) | `kvgate-auditor` | BLOCK, FIX BEFORE MERGE, or OK WITH NOTES, with findings |
+| `/kwav guide` | [GuShot](https://github.com/karsawave/gushot) | `gushot-runner` | capture summary: OK and failed shots, files written |
+
+Use kwav for periodic audits of the whole project, kvgate before a merge or deploy, and GuShot for user-guide screenshots. Install each sibling from its own repo. Details: [tutorial 3](docs/orchestration/gate-and-guide.md).
+
+## Documentation
+
+Tutorials in [docs/](docs/README.md):
+
+1. [Your first audit](docs/getting-started/first-audit.md)
+2. [Config, accepted risks, and the next run](docs/config/config-and-accept.md)
+3. [kwav as the parent: gate and guide](docs/orchestration/gate-and-guide.md)
+
+Changes per version: [CHANGELOG.md](CHANGELOG.md).
 
 ## Which projects it fits
 
@@ -134,6 +156,7 @@ The version in use is `version` in `skills/kwav/SKILL.md`; compare it with [Rele
 
 ```
 skills/kwav/          the skill: SKILL.md, modules, stacks, templates, test project
+docs/                 tutorials, English and Indonesian
 .claude-plugin/       Claude Code plugin manifests
 .github/workflows/    checks on every push, release on every v* tag
 test/                 check_report.py: compares a report with EXPECTED.md
@@ -146,7 +169,7 @@ To test a change:
 3. Read the rest of the report for false findings (see "False findings" in `EXPECTED.md`).
 4. If the report format changed, replace `sample-report.md` with the new report; CI checks it.
 
-Conventions: everything in the skill is written in English, and every new command or config key gets an Indonesian alias. Keep `version` in `SKILL.md` and `.claude-plugin/plugin.json` in sync, and add a `CHANGELOG.md` entry; a `v*` tag publishes the release. Report a false finding or wrong severity with the [issue form](https://github.com/karsawave/kwav/issues/new/choose).
+Conventions: everything in the skill is written in English, and every new command or config key gets an Indonesian alias. Keep `version` in `SKILL.md` and `.claude-plugin/plugin.json` in sync, and add an entry to [CHANGELOG.md](CHANGELOG.md); a `v*` tag publishes the release. Report a false finding or wrong severity with the [issue form](https://github.com/karsawave/kwav/issues/new/choose).
 
 ## License
 

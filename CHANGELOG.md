@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+- kwav is the parent for `/kwav guide` and `/kwav gate`: each runs in its own subagent (`gushot-runner`, `kvgate-auditor`) and kwav shows only the result
+- Tutorials in `docs/` (English and Indonesian): first audit, config and accepted risks, gate and guide
+- `CHANGELOG.md` moved to the repo root
+- README: release badge, sibling skills section, documentation links
+
 ## kwav (Karsa Wave Audit) 1.3.2 · 2026-12-21
 - CI: read-only token for checks, `skills-ref` pinned to a commit
 - Release notes match the exact version heading (1.3.1 no longer picks up 1.3.10)

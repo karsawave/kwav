@@ -1,6 +1,7 @@
 # kwav · Karsa Wave Audit
 
 [![check](https://github.com/karsawave/kwav/actions/workflows/check.yml/badge.svg)](https://github.com/karsawave/kwav/actions/workflows/check.yml)
+[![release](https://img.shields.io/github/v/release/karsawave/kwav)](https://github.com/karsawave/kwav/releases)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [English](README.md) · **Bahasa Indonesia**
@@ -12,6 +13,8 @@ kwav adalah Agent Skill yang mengaudit proyek software dan menulis laporan: secu
 - [Contoh laporan](#contoh-laporan)
 - [Pasang](#pasang)
 - [Pakai](#pakai)
+- [kwav, kvgate, dan GuShot](#kwav-kvgate-dan-gushot)
+- [Dokumentasi](#dokumentasi)
 - [Cocok untuk proyek apa](#cocok-untuk-proyek-apa)
 - [Konfigurasi](#konfigurasi)
 - [Update](#update)
@@ -78,8 +81,6 @@ Perintah resmi berbahasa Inggris. Alias Bahasa Indonesia juga bisa dipakai.
 /kwav gerbang main        gerbang merge dengan verdict, lewat kvgate
 ```
 
-`/kwav gate` (alias `gerbang`) menyerahkan pekerjaan ke [kvgate](https://github.com/karsawave/kvgate), yang dipasang terpisah. Pakai kwav untuk audit berkala seluruh proyek, dan kvgate sebelum merge atau deploy: kvgate memeriksa diff, menjalankan test dan linter dengan aman, lalu menjawab BLOCK, FIX BEFORE MERGE, atau OK WITH NOTES.
-
 | Resmi | Alias |
 |---|---|
 | `system` | `sistem` |
@@ -93,6 +94,27 @@ Perintah resmi berbahasa Inggris. Alias Bahasa Indonesia juga bisa dipakai.
 Permintaan biasa juga bisa: "audit keamanan proyek ini", "cek perubahan di PR ini dari sisi performa".
 
 Laporan disimpan di `docs/kwav/<modul>-<YYYY-MM-DD>.md`.
+
+## kwav, kvgate, dan GuShot
+
+kwav adalah parent dari dua skill saudaranya. `/kwav gate` dan `/kwav guide` menyerahkan pekerjaan ke subagent yang bekerja di konteksnya sendiri dan hanya mengembalikan hasil, jadi output test dan browser tidak masuk ke percakapan Anda.
+
+| Perintah | Skill | Subagent | Hasil |
+|---|---|---|---|
+| `/kwav gate [target]` (`gerbang`) | [kvgate](https://github.com/karsawave/kvgate) | `kvgate-auditor` | BLOCK, FIX BEFORE MERGE, atau OK WITH NOTES, dengan temuannya |
+| `/kwav guide` | [GuShot](https://github.com/karsawave/gushot) | `gushot-runner` | ringkasan capture: shot yang OK dan gagal, file yang ditulis |
+
+Pakai kwav untuk audit berkala seluruh proyek, kvgate sebelum merge atau deploy, dan GuShot untuk screenshot buku panduan. Pasang masing-masing dari repo-nya sendiri. Detailnya: [tutorial 3](docs/orchestration/gate-and-guide.id.md).
+
+## Dokumentasi
+
+Tutorial di [docs/](docs/README.id.md):
+
+1. [Audit pertama](docs/getting-started/first-audit.id.md)
+2. [Config, risiko yang diterima, dan audit berikutnya](docs/config/config-and-accept.id.md)
+3. [kwav sebagai parent: gate dan guide](docs/orchestration/gate-and-guide.id.md)
+
+Perubahan per versi: [CHANGELOG.md](CHANGELOG.md) (bahasa Inggris).
 
 ## Cocok untuk proyek apa
 
