@@ -53,11 +53,12 @@ Read the arguments after `/kwav`. Normalize Indonesian aliases first, then route
 | `/kwav docs generate` | Load [modules/docs.md](modules/docs.md), generate mode |
 | `/kwav guide` | See "Guide delegation" |
 | `/kwav gate [target]` | See "Gate delegation" |
+| `/kwav video [request]` | See "Video delegation" |
 | `/kwav all` | See "All mode" |
 
 Modifiers:
-- `diff` works with any audit module. Not valid with `docs generate`, `guide`, or `gate`.
-- Everything after `gate` is kvgate's target and is passed through unchanged; do not treat it as an unknown argument.
+- `diff` works with any audit module. Not valid with `docs generate`, `guide`, `gate`, or `video`.
+- Everything after `gate` is kvgate's target, and everything after `video` is kvidi's request. Both are passed through unchanged; do not treat them as unknown arguments.
 - `public`/`private` only apply to `seo` and `all`, and can be combined with `diff` (example: `/kwav seo private diff`).
 
 Unknown argument or invalid modifier: show the "Help" block and stop. Do not guess.
@@ -84,6 +85,7 @@ kwav · Karsa Wave Audit · version 1.4.1
 /kwav docs generate   Generate technical docs into docs/
 /kwav guide           Illustrated user guide via the GuShot skill
 /kwav gate [target]   Merge/deploy gate with a verdict via the kvgate skill
+/kwav video [request] Video or app demo from this project via the kvidi skill
 /kwav all             All relevant modules, starting with system
 
 Add "diff" to audit changed files only. Example: /kwav security diff
@@ -191,14 +193,15 @@ Every finding gets `<PREFIX>-<checklist item>` from the module file it comes fro
 
 ## Parent and subagents
 
-kwav is the parent. `guide` and `gate` run in a subagent with its own context, so browser and audit output never fills the main conversation:
+kwav is the parent. `guide`, `gate`, and `video` run in a subagent with its own context, so browser, audit, and render output never fills the main conversation:
 
 | Command | Skill | Subagent | Returns |
 |---|---|---|---|
 | `/kwav guide` | `gushot` | `gushot-runner` (GuShot plugin) | Short capture summary |
 | `/kwav gate` | `kvgate` | `kvgate-auditor` (kvgate install) | Verdict and findings |
+| `/kwav video` | `kvidi` | `kvidi-runner` (kvidi plugin) | Status, files to review, questions |
 
-kwav only hands off and relays. It never copies GuShot or kvgate code, never writes their output itself, and does not apply `skip`, `accept`, or the comparison to them. Neither command is part of `all`.
+kwav only hands off and relays. It never copies GuShot, kvgate, or kvidi code, never writes their output itself, and does not apply `skip`, `accept`, or the comparison to them. None of these commands is part of `all`.
 
 If the agent has no subagents (an agent without the Agent tool), run the skill inline instead and say so in one line.
 
@@ -231,9 +234,29 @@ Install it from https://github.com/karsawave/kvgate then run /kwav gate again.
 2. Invoke the `kvgate` skill with the target unchanged. It forks into its own `kvgate-auditor` subagent, under its guard hook and allowed commands.
 3. Show kvgate's report as is. Do not add findings, change the verdict, or write a kwav report for it.
 
+## Video delegation
+
+`/kwav video [request]` makes a video from this project through kvidi: a Shorts, a production package for a long video, or a recorded app demo. The request is plain text, for example `demo of the monthly report`.
+
+1. Check that the `kvidi` skill is available. If not, show this (in the report language) and stop:
+
+```
+The kvidi skill is not installed.
+Install it from https://github.com/karsawave/kvidi then run /kwav video again.
+```
+
+2. With no request, list the folders in `videos/` and ask which one to continue or what to make. Do not pick for the user.
+3. Start the `kvidi-runner` subagent with the request, the working folder, and the user's language. If that agent is not installed, start a general-purpose subagent, tell it to use the `kvidi` skill, never to approve anything itself, and to return its status, the file to review with its SHA-256, and its questions.
+4. The runner cannot talk to the user. Act on its status:
+   - `needs answers`: ask the user its questions, then send the answers back.
+   - `needs approval`: show the script or `demo.yaml` in full, or give the path of the audio or preview, and ask the user to approve it or say what to change. Only after a clear yes to that file, tell the runner which stage was approved and pass back its SHA-256. The first request, silence, or approval of an earlier stage is not a yes.
+   - `blocked` or `done`: show the summary as is and stop.
+5. Before generated narration, tell the user that the script is sent to Google, and pass on their answer.
+6. Continue the same subagent if the agent allows it. Otherwise start a new one with the video folder and the last summary; the state is in `videos/<slug>/`.
+
 ## Fixed rules
 
-- Reports only. Never change code, config, or tests.
+- Reports only. Never change code, config, or tests. `guide` and `video` output is written by their own skills.
 - Files kwav may write: reports in the `reports` folder, and `/kwav docs generate` output in `docs/`.
 - `/kwav docs generate` never overwrites. On a name clash, write with the suffix `.kwav-new.md`.
 - Never send code to external services.

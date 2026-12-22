@@ -8,6 +8,6 @@ Tutorials, in the order you will probably need them. They all use the [test proj
 |---|---|
 | [1. Your first audit](getting-started/first-audit.md) | install, run `/kwav all`, read a finding, check the report with `check_report.py` |
 | [2. Config, accepted risks, and the next run](config/config-and-accept.md) | `.kwav.json`, `diff` mode, finding IDs, `[new]`/`[open]`, fixed findings, `accept` |
-| [3. kwav as the parent: gate and guide](orchestration/gate-and-guide.md) | `/kwav gate` with kvgate and `/kwav guide` with GuShot, each in its own subagent |
+| [3. kwav as the parent: gate, guide, and video](orchestration/gate-and-guide.md) | `/kwav gate` with kvgate, `/kwav guide` with GuShot, and `/kwav video` with kvidi, each in its own subagent |
 
 Every command and config field is in [SKILL.md](../skills/kwav/SKILL.md). The checklists are in [modules/](../skills/kwav/modules/).

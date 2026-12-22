@@ -44,7 +44,7 @@ Open your agent in `kwav-try`.
 /kwav all
 ```
 
-kwav runs `system` first to map the app, then every module that fits. For this app it skips `seo` (every page is behind login) and `infra` (no deploy config in the repo), with the reason in one line. The report is shown in the chat and saved to `docs/kwav/all-<date>.md`.
+If you write to the agent in Indonesian, the report is in Indonesian. `"language"` in `.kwav.json` locks the language. kwav runs `system` first to map the app, then every module that fits. For this app it skips `seo` (every page is behind login) and `infra` (no deploy config in the repo), with the reason in one line. The report is shown in the chat and saved to `docs/kwav/all-<date>.md`.
 
 ## Step 4: read a finding
 

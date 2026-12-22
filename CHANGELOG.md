@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- `/kwav video [request]` hands off to the kvidi skill in the `kvidi-runner` subagent: Shorts, long-video packages, and app demos. kwav asks you for each approval and never approves for you
+- Docs: kvgate is installed with `install.sh`
+
 ## kwav (Karsa Wave Audit) 1.4.1 · 2026-12-21
 - Social preview image for the repository (`.github/social-preview.png`)
 

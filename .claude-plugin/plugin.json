@@ -2,7 +2,7 @@
   "name": "kwav",
   "version": "1.4.1",
   "description": "Audit a project's security, performance, code, tests, database, UI, SEO, infra, SDLC, privacy, and docs. Reports only, never changes code.",
-  "author": { "name": "Roma" },
+  "author": { "name": "karsawave" },
   "license": "MIT",
   "homepage": "https://github.com/karsawave/kwav",
   "repository": "github:karsawave/kwav",

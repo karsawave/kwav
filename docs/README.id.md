@@ -7,7 +7,7 @@ Tutorial, urut sesuai kebutuhan yang biasanya muncul. Semuanya memakai [test pro
 | Tutorial | Yang dipelajari |
 |---|---|
 | [1. Audit pertama](getting-started/first-audit.id.md) | memasang, menjalankan `/kwav all`, membaca temuan, mengecek laporan dengan `check_report.py` |
-| [2. Config, risiko yang diterima, dan audit berikutnya](config/config-and-accept.id.md) | `.kwav.json`, mode `diff`, ID temuan, `[new]`/`[open]`, temuan yang sudah diperbaiki, `accept` |
-| [3. kwav sebagai parent: gate dan guide](orchestration/gate-and-guide.id.md) | `/kwav gate` dengan kvgate dan `/kwav guide` dengan GuShot, masing-masing di subagent sendiri |
+| [2. Config, risiko yang diterima, dan audit berikutnya](config/config-and-accept.id.md) | `.kwav.json`, mode `diff`, ID temuan, `[baru]`/`[masih]`, temuan yang sudah diperbaiki, `accept` |
+| [3. kwav sebagai parent: gate, guide, dan video](orchestration/gate-and-guide.id.md) | `/kwav gate` dengan kvgate, `/kwav guide` dengan GuShot, dan `/kwav video` dengan kvidi, masing-masing di subagent sendiri |
 
 Semua perintah dan field config ada di [SKILL.md](../skills/kwav/SKILL.md) (bahasa Inggris). Checklist-nya ada di [modules/](../skills/kwav/modules/).

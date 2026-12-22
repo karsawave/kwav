@@ -13,7 +13,7 @@ kwav is an Agent Skill that audits a software project and writes a report: secur
 - [What a report looks like](#what-a-report-looks-like)
 - [Install](#install)
 - [Usage](#usage)
-- [kwav, kvgate, and GuShot](#kwav-kvgate-and-gushot)
+- [kwav, kvgate, GuShot, and kvidi](#kwav-kvgate-gushot-and-kvidi)
 - [Documentation](#documentation)
 - [Which projects it fits](#which-projects-it-fits)
 - [Config](#config)
@@ -85,24 +85,26 @@ Download `kwav.skill` from [Releases](https://github.com/karsawave/kwav/releases
 /kwav seo private         SEO for an internal site (keep it out of search)
 /kwav docs generate       write README, architecture, API, ERD, runbook into docs/
 /kwav gate main           merge gate with a verdict, via kvgate
+/kwav video app demo      video from this project, via kvidi
 ```
 
-Modules: `system`, `security`, `performance`, `code`, `test`, `db`, `ui`, `seo`, `infra`, `sdlc`, `privacy`, `docs`, plus `guide`, `gate`, and `all`.
+Modules: `system`, `security`, `performance`, `code`, `test`, `db`, `ui`, `seo`, `infra`, `sdlc`, `privacy`, `docs`, plus `guide`, `gate`, `video`, and `all`.
 
 Plain requests work too: "audit the security of this project", "check this PR's changes for performance problems".
 
 Reports are written in your language (English or Indonesian) and saved to `docs/kwav/<module>-<YYYY-MM-DD>.md`.
 
-## kwav, kvgate, and GuShot
+## kwav, kvgate, GuShot, and kvidi
 
-kwav is the parent of two sibling skills. `/kwav gate` and `/kwav guide` hand the job to a subagent that works in its own context and returns only the result, so test runs and browser output stay out of your conversation.
+kwav is the parent for three related skills. `/kwav gate`, `/kwav guide`, and `/kwav video` hand the job to a subagent that works in its own context and returns only the result, so test runs, browser output, and render logs stay out of your conversation.
 
 | Command | Skill | Subagent | Returns |
 |---|---|---|---|
 | `/kwav gate [target]` | [kvgate](https://github.com/karsawave/kvgate) | `kvgate-auditor` | BLOCK, FIX BEFORE MERGE, or OK WITH NOTES, with findings |
 | `/kwav guide` | [GuShot](https://github.com/karsawave/gushot) | `gushot-runner` | capture summary: OK and failed shots, files written |
+| `/kwav video [request]` | [kvidi](https://github.com/karsawave/kvidi) | `kvidi-runner` | status, files to review, questions. kwav asks you for each approval |
 
-Use kwav for periodic audits of the whole project, kvgate before a merge or deploy, and GuShot for user-guide screenshots. Install each sibling from its own repo. Details: [tutorial 3](docs/orchestration/gate-and-guide.md).
+Use kwav for periodic audits of the whole project, kvgate before a merge or deploy, GuShot for user-guide screenshots, and kvidi for videos. Install each sibling from its own repo. Details: [tutorial 3](docs/orchestration/gate-and-guide.md).
 
 ## Documentation
 
@@ -110,7 +112,7 @@ Tutorials in [docs/](docs/README.md):
 
 1. [Your first audit](docs/getting-started/first-audit.md)
 2. [Config, accepted risks, and the next run](docs/config/config-and-accept.md)
-3. [kwav as the parent: gate and guide](docs/orchestration/gate-and-guide.md)
+3. [kwav as the parent: gate, guide, and video](docs/orchestration/gate-and-guide.md)
 
 Changes per version: [CHANGELOG.md](CHANGELOG.md).
 

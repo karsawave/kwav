@@ -1,32 +1,35 @@
-# 3. kwav sebagai parent: gate dan guide
+# 3. kwav sebagai parent: gate, guide, dan video
 
 [English](gate-and-guide.md) · **Bahasa Indonesia**
 
-kwav mengaudit seluruh proyek. Dua pekerjaan yang berkaitan punya skill sendiri: gerbang merge ([kvgate](https://github.com/karsawave/kvgate)) dan screenshot buku panduan ([GuShot](https://github.com/karsawave/gushot)). kwav adalah parent: `/kwav gate` dan `/kwav guide` menyerahkan pekerjaannya ke subagent, yang bekerja di konteksnya sendiri dan hanya mengembalikan hasil.
+kwav mengaudit seluruh proyek. Tiga pekerjaan yang berkaitan punya skill sendiri: gerbang merge ([kvgate](https://github.com/karsawave/kvgate)), screenshot buku panduan ([GuShot](https://github.com/karsawave/gushot)), dan video ([kvidi](https://github.com/karsawave/kvidi)). kwav adalah parent: `/kwav gate`, `/kwav guide`, dan `/kwav video` menyerahkan pekerjaannya ke subagent, yang bekerja di konteksnya sendiri dan hanya mengembalikan hasil.
 
 ```mermaid
 flowchart TD
     K["kwav (parent)"] -->|"/kwav gate [target]"| G["skill kvgate"] --> GA["subagent kvgate-auditor"]
     K -->|"/kwav guide"| S["skill gushot"] --> SA["subagent gushot-runner"]
+    K -->|"/kwav video [permintaan]"| V["skill kvidi"] --> VA["subagent kvidi-runner"]
     GA -->|verdict dan temuan| K
     SA -->|ringkasan capture| K
+    VA -->|pertanyaan dan persetujuan| K
 ```
 
-Kenapa subagent: gate menjalankan test dan membaca seluruh diff, dan capture mencetak satu baris per screenshot. Di subagent, output itu tidak masuk ke percakapan Anda. Yang Anda terima hanya verdict atau ringkasannya.
+Kenapa subagent: gate menjalankan test dan membaca seluruh diff, capture mencetak satu baris per screenshot, dan render menulis log panjang. Di subagent, output itu tidak masuk ke percakapan Anda. Yang Anda terima hanya verdict atau ringkasannya.
 
-| | kwav | kvgate | GuShot |
-|---|---|---|---|
-| Pertanyaan yang dijawab | Apa yang lemah di proyek ini? | Boleh di-merge atau di-deploy? | Seperti apa tampilan tiap langkah panduan? |
-| Cakupan | seluruh proyek, atau `diff` | diff kerja, path, branch, `a..b`, commit, `full` | satu `gushot.json` |
-| Hasil | laporan di `docs/kwav/` | verdict: BLOCK, FIX BEFORE MERGE, OK WITH NOTES | file PNG, kerangka panduan (opsional) |
-| Subagent | (parent) | `kvgate-auditor`, read-only, guard hook | `gushot-runner` |
+| | kwav | kvgate | GuShot | kvidi |
+|---|---|---|---|---|
+| Pertanyaan yang dijawab | Apa yang lemah di proyek ini? | Boleh di-merge atau di-deploy? | Seperti apa tampilan tiap langkah panduan? | Bagaimana menunjukkan pekerjaan ini lewat video? |
+| Cakupan | seluruh proyek, atau `diff` | diff kerja, path, branch, `a..b`, commit, `full` | satu `gushot.json` | satu folder di `videos/` |
+| Hasil | laporan di `docs/kwav/` | verdict: BLOCK, FIX BEFORE MERGE, OK WITH NOTES | file PNG, kerangka panduan (opsional) | file MP4 atau paket produksi di `out/` |
+| Subagent | (parent) | `kvgate-auditor`, read-only, guard hook | `gushot-runner` | `kvidi-runner` |
 
-## Pasang kedua skill
+## Pasang skill-nya
 
-kwav tidak membawa keduanya. Pasang masing-masing dari repo-nya:
+kwav tidak membawa ketiganya. Pasang yang Anda pakai saja.
 
-- kvgate: lihat README-nya. Di Claude Code, `bash install-global.sh` dari hasil clone memasang skill, agen `kvgate-auditor`, dan guard hook. Daftarkan hook-nya sesuai README.
+- kvgate: lihat README-nya. Di Claude Code, `bash install.sh` dari hasil clone memasang skill, agen `kvgate-auditor`, dan guard hook. Daftarkan hook-nya sesuai README.
 - GuShot: `/plugin marketplace add karsawave/gushot`, lalu `/plugin install gushot@gushot`. Plugin ini sudah berisi agen `gushot-runner`.
+- kvidi: `/plugin marketplace add karsawave/kvidi`, lalu `/plugin install kvidi@kvidi`. Plugin ini sudah berisi agen `kvidi-runner`. Kebutuhan render ada di README-nya.
 
 Kalau salah satu skill belum terpasang, perintahnya menampilkan tempat memasangnya lalu berhenti.
 
@@ -62,6 +65,18 @@ Next step: none
 ```
 
 Aplikasinya harus sedang jalan, dan password diambil dari variabel environment (`{{APP_PASSWORD}}` di config), tidak pernah ditulis di file.
+
+## Membuat video
+
+```
+/kwav video demo laporan bulanan           merekam aplikasi ini
+/kwav video Shorts soal perbaikan login    video vertikal jadi
+/kwav video                                melanjutkan yang ada di videos/
+```
+
+kvidi berhenti beberapa kali untuk Anda: di naskah, audio, dan pratinjau, atau di `demo.yaml` untuk demo. Subagent tidak bisa bertanya langsung, jadi kwav menampilkan file-nya, bertanya, lalu meneruskan jawaban Anda. kwav tidak pernah menyetujui atas nama Anda, dan satu persetujuan hanya berlaku untuk satu tahap. Kalau file berubah setelah Anda lihat, Anda ditanya lagi.
+
+File-nya ada di `videos/<slug>/`, jadi bisa dilanjutkan di hari lain. Narasi buatan mengirim naskah ke Google, dan kwav memberi tahu sebelum itu terjadi. Tidak ada yang diunggah.
 
 ## Agen tanpa subagent
 
