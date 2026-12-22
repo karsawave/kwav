@@ -159,7 +159,22 @@ Versi yang terpasang ada di `version` pada `skills/kwav/SKILL.md`. Bandingkan de
 
 ## Kontribusi
 
-Panduan kontribusi (struktur repo, cara uji, konvensi) ada di bagian [Contributing](README.md#contributing) README berbahasa Inggris. Laporkan temuan palsu lewat [form issue](https://github.com/karsawave/kwav/issues/new/choose).
+```
+skills/kwav/          skill-nya: SKILL.md, modul, stack, template, proyek uji
+docs/                 tutorial, bahasa Inggris dan Indonesia
+.claude-plugin/       manifest plugin Claude Code
+.github/workflows/    pemeriksaan setiap push, rilis setiap tag v*
+test/                 check_report.py: membandingkan laporan dengan EXPECTED.md
+```
+
+Untuk menguji perubahan:
+
+1. Salin `skills/kwav/examples/test-project/*.php` ke folder kosong, lalu jalankan `/kwav all` di sana.
+2. Jalankan `python test/check_report.py <folder itu>/docs/kwav/all-<tanggal>.md`. Setiap temuan wajib harus menampilkan `OK`.
+3. Baca sisa laporannya untuk mencari temuan palsu (lihat "False findings" di `EXPECTED.md`).
+4. Kalau format laporan berubah, ganti `sample-report.md` dengan laporan yang baru; CI memeriksanya.
+
+Konvensi: semua isi skill ditulis dalam bahasa Inggris, dan setiap perintah atau kunci config baru mendapat alias Bahasa Indonesia. Samakan `version` di `SKILL.md` dan `.claude-plugin/plugin.json`, lalu tambahkan catatan di [CHANGELOG.md](CHANGELOG.md); tag `v*` menerbitkan rilis. Laporkan temuan palsu atau severity yang keliru lewat [form issue](https://github.com/karsawave/kwav/issues/new/choose).
 
 ## Lisensi
 
