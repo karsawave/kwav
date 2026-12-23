@@ -21,7 +21,7 @@ Why a subagent: a gate runs tests and reads the whole diff, a capture prints a l
 | Question it answers | What is weak in this project? | Can this change be merged or deployed? | What does each step of the guide look like? | How do I show this work in a video? |
 | Scope | whole project, or `diff` | working diff, path, branch, `a..b`, commit, `full` | one `gushot.json` | one folder in `videos/` |
 | Output | report in `docs/kwav/` | verdict: BLOCK, FIX BEFORE MERGE, OK WITH NOTES | PNG files, optional guide skeleton | MP4 files or a production package in `out/` |
-| Subagent | (parent) | `kvgate-auditor`, read-only, guard hook | `gushot-runner` | `kvidi-runner` |
+| Subagent | (parent) | `kvgate-auditor`, read-only, guard hook | `gushot-runner` | `kvidi-runner`, and `kvidi-editor` (read-only) for scripts |
 
 ## Install the skills
 
@@ -29,7 +29,7 @@ kwav does not bundle them. Install only the ones you use.
 
 - kvgate: see its README. In Claude Code, `bash install.sh` from a clone installs the skill, the `kvgate-auditor` agent, and the guard hook. Register the hook as its README says.
 - GuShot: `/plugin marketplace add karsawave/gushot`, then `/plugin install gushot@gushot`. The plugin includes the `gushot-runner` agent.
-- kvidi: `/plugin marketplace add karsawave/kvidi`, then `/plugin install kvidi@kvidi`. The plugin includes the `kvidi-runner` agent. Its README lists what rendering needs.
+- kvidi: `/plugin marketplace add karsawave/kvidi`, then `/plugin install kvidi@kvidi`. The plugin includes the `kvidi-runner` and `kvidi-editor` agents. Its README lists what rendering needs.
 
 If a skill is missing, the command says where to get it and stops.
 

@@ -21,7 +21,7 @@ Kenapa subagent: gate menjalankan test dan membaca seluruh diff, capture menceta
 | Pertanyaan yang dijawab | Apa yang lemah di proyek ini? | Boleh di-merge atau di-deploy? | Seperti apa tampilan tiap langkah panduan? | Bagaimana menunjukkan pekerjaan ini lewat video? |
 | Cakupan | seluruh proyek, atau `diff` | diff kerja, path, branch, `a..b`, commit, `full` | satu `gushot.json` | satu folder di `videos/` |
 | Hasil | laporan di `docs/kwav/` | verdict: BLOCK, FIX BEFORE MERGE, OK WITH NOTES | file PNG, kerangka panduan (opsional) | file MP4 atau paket produksi di `out/` |
-| Subagent | (parent) | `kvgate-auditor`, read-only, guard hook | `gushot-runner` | `kvidi-runner` |
+| Subagent | (parent) | `kvgate-auditor`, read-only, guard hook | `gushot-runner` | `kvidi-runner`, dan `kvidi-editor` (hanya membaca) untuk naskah |
 
 ## Pasang skill-nya
 
@@ -29,7 +29,7 @@ kwav tidak membawa ketiganya. Pasang yang Anda pakai saja.
 
 - kvgate: lihat README-nya. Di Claude Code, `bash install.sh` dari hasil clone memasang skill, agen `kvgate-auditor`, dan guard hook. Daftarkan hook-nya sesuai README.
 - GuShot: `/plugin marketplace add karsawave/gushot`, lalu `/plugin install gushot@gushot`. Plugin ini sudah berisi agen `gushot-runner`.
-- kvidi: `/plugin marketplace add karsawave/kvidi`, lalu `/plugin install kvidi@kvidi`. Plugin ini sudah berisi agen `kvidi-runner`. Kebutuhan render ada di README-nya.
+- kvidi: `/plugin marketplace add karsawave/kvidi`, lalu `/plugin install kvidi@kvidi`. Plugin ini sudah berisi agen `kvidi-runner` dan `kvidi-editor`. Kebutuhan render ada di README-nya.
 
 Kalau salah satu skill belum terpasang, perintahnya menampilkan tempat memasangnya lalu berhenti.
 

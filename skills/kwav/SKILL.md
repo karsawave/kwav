@@ -199,7 +199,7 @@ kwav is the parent. `guide`, `gate`, and `video` run in a subagent with its own 
 |---|---|---|---|
 | `/kwav guide` | `gushot` | `gushot-runner` (GuShot plugin) | Short capture summary |
 | `/kwav gate` | `kvgate` | `kvgate-auditor` (kvgate install) | Verdict and findings |
-| `/kwav video` | `kvidi` | `kvidi-runner` (kvidi plugin) | Status, files to review, questions |
+| `/kwav video` | `kvidi` | `kvidi-runner`, `kvidi-editor` (kvidi plugin) | Status, files to review, questions |
 
 kwav only hands off and relays. It never copies GuShot, kvgate, or kvidi code, never writes their output itself, and does not apply `skip`, `accept`, or the comparison to them. None of these commands is part of `all`.
 
@@ -249,7 +249,8 @@ Install it from https://github.com/karsawave/kvidi then run /kwav video again.
 3. Start the `kvidi-runner` subagent with the request, the working folder, and the user's language. If that agent is not installed, start a general-purpose subagent, tell it to use the `kvidi` skill, never to approve anything itself, and to return its status, the file to review with its SHA-256, and its questions.
 4. The runner cannot talk to the user. Act on its status:
    - `needs answers`: ask the user its questions, then send the answers back.
-   - `needs approval`: show the script or `demo.yaml` in full, or give the path of the audio or preview, and ask the user to approve it or say what to change. Only after a clear yes to that file, tell the runner which stage was approved and pass back its SHA-256. The first request, silence, or approval of an earlier stage is not a yes.
+   - `needs approval` for a new or changed script (stage `naskah`): first start the read-only `kvidi-editor` subagent with only the video folder. If it is not installed, start a read-only general-purpose subagent that follows `references/editor.md` in the kvidi skill. Send its `salah` findings back to the runner once, let the editor check again once, then show the script with every finding that is still open.
+   - `needs approval`: show the script or `demo.yaml` in full, or give the path of the audio or preview, add the runner's notes, and ask the user to approve it or say what to change. Only after a clear yes to that file, tell the runner which stage was approved and pass back its SHA-256. The first request, silence, or approval of an earlier stage is not a yes.
    - `blocked` or `done`: show the summary as is and stop.
 5. Before generated narration, tell the user that the script is sent to Google, and pass on their answer.
 6. Continue the same subagent if the agent allows it. Otherwise start a new one with the video folder and the last summary; the state is in `videos/<slug>/`.
