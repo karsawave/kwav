@@ -70,13 +70,14 @@ Aplikasinya harus sedang jalan, dan password diambil dari variabel environment (
 
 ```
 /kwav video demo laporan bulanan           merekam aplikasi ini
+/kwav video tutorial mengirim laporan      video langkah demi langkah untuk pemakainya
 /kwav video Shorts soal perbaikan login    video vertikal jadi
 /kwav video                                melanjutkan yang ada di videos/
 ```
 
-kvidi berhenti beberapa kali untuk Anda: di naskah, audio, dan pratinjau, atau di `demo.yaml` untuk demo. Subagent tidak bisa bertanya langsung, jadi kwav menampilkan file-nya, bertanya, lalu meneruskan jawaban Anda. kwav tidak pernah menyetujui atas nama Anda, dan satu persetujuan hanya berlaku untuk satu tahap. Kalau file berubah setelah Anda lihat, Anda ditanya lagi.
+kvidi berhenti beberapa kali untuk Anda: di naskah, audio, dan pratinjau. Demo dan tutorial juga berhenti di `demo.yaml`, daftar langkah yang direkam, dan melewati audio kalau tanpa narasi. Subagent tidak bisa bertanya langsung, jadi kwav menampilkan file-nya, bertanya, lalu meneruskan jawaban Anda. kwav tidak pernah menyetujui atas nama Anda, dan satu persetujuan hanya berlaku untuk satu tahap. Kalau file berubah setelah Anda lihat, Anda ditanya lagi.
 
-File-nya ada di `videos/<slug>/`, jadi bisa dilanjutkan di hari lain. Narasi buatan mengirim naskah ke Google, dan kwav memberi tahu sebelum itu terjadi. Tidak ada yang diunggah.
+File-nya ada di `videos/<slug>/`, jadi bisa dilanjutkan di hari lain. Instruksi dan laporan kvidi berbahasa Indonesia. Narasi buatan mengirim naskah ke Google, dan kwav memberi tahu sebelum itu terjadi. Tidak ada yang diunggah.
 
 ## Agen tanpa subagent
 

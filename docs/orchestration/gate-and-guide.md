@@ -70,11 +70,12 @@ The app must be running, and passwords come from environment variables (`{{APP_P
 
 ```
 /kwav video demo of the monthly report     record this app
+/kwav video tutorial for sending a report  a step-by-step video for its users
 /kwav video Shorts about the login fix     a finished vertical video
 /kwav video                                continue one in videos/
 ```
 
-kvidi stops several times for you: at the script, the audio, and the preview, or at `demo.yaml` for a demo. The subagent cannot ask you itself, so kwav shows you the file, asks, and passes your answer on. It never approves for you, and each approval covers one stage only. If the file changed after you saw it, you are asked again.
+kvidi stops several times for you: at the script, the audio, and the preview. A demo or tutorial also stops at `demo.yaml`, the list of steps to record, and skips the audio stop when it has no narration. The subagent cannot ask you itself, so kwav shows you the file, asks, and passes your answer on. It never approves for you, and each approval covers one stage only. If the file changed after you saw it, you are asked again.
 
 The files are in `videos/<slug>/`, so you can stop and continue another day. kvidi's instructions and reports are in Indonesian. Generated narration sends the script to Google; kwav tells you before that happens. Nothing is uploaded.
 

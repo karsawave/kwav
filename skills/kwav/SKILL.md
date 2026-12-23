@@ -236,7 +236,7 @@ Install it from https://github.com/karsawave/kvgate then run /kwav gate again.
 
 ## Video delegation
 
-`/kwav video [request]` makes a video from this project through kvidi (Karsa Wave Video): a Shorts, a production package for a long video, or a recorded app demo. The request is plain text, for example `demo of the monthly report`.
+`/kwav video [request]` makes a video from this project through kvidi (Karsa Wave Video): a Shorts, a production package for a long video, or a recorded app demo or tutorial. The request is plain text, for example `demo of the monthly report`.
 
 1. Check that the `kvidi` skill is available. If not, show this (in the report language) and stop:
 
