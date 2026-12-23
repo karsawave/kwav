@@ -1,12 +1,11 @@
-# kwav · Karsa Wave Audit
+# kwav
 
 [![check](https://github.com/karsawave/kwav/actions/workflows/check.yml/badge.svg)](https://github.com/karsawave/kwav/actions/workflows/check.yml)
-[![release](https://img.shields.io/github/v/release/karsawave/kwav)](https://github.com/karsawave/kwav/releases)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **English** · [Bahasa Indonesia](README.id.md)
 
-kwav is an Agent Skill that audits a software project and writes a report: security (OWASP), performance, code quality, tests, database, UI, SEO, infra, SDLC, privacy (Indonesian PDP Law), and documentation. Every finding points to a file and line, with evidence, impact, a quick mitigation, and a permanent fix. kwav never changes your code.
+kwav (Karsa Wave Audit) is an Agent Skill that audits a software project and writes a report: security (OWASP), performance, code quality, tests, database, UI, SEO, infra, SDLC, privacy (Indonesian PDP Law), and documentation. Every finding points to a file and line, with evidence, impact, a quick mitigation, and a permanent fix. kwav never changes your code.
 
 ## Contents
 

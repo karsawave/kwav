@@ -1,12 +1,11 @@
-# kwav · Karsa Wave Audit
+# kwav
 
 [![check](https://github.com/karsawave/kwav/actions/workflows/check.yml/badge.svg)](https://github.com/karsawave/kwav/actions/workflows/check.yml)
-[![release](https://img.shields.io/github/v/release/karsawave/kwav)](https://github.com/karsawave/kwav/releases)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [English](README.md) · **Bahasa Indonesia**
 
-kwav adalah Agent Skill yang mengaudit proyek software dan menulis laporan: security (OWASP), performa, kualitas kode, test, database, UI, SEO, infra, SDLC, privasi (UU PDP), dan dokumentasi. Setiap temuan menunjuk ke file dan baris, lengkap dengan bukti, dampak, mitigasi cepat, dan solusi permanen. kwav tidak pernah mengubah kode.
+kwav (Karsa Wave Audit) adalah Agent Skill yang mengaudit proyek software dan menulis laporan: security (OWASP), performa, kualitas kode, test, database, UI, SEO, infra, SDLC, privasi (UU PDP), dan dokumentasi. Setiap temuan menunjuk ke file dan baris, lengkap dengan bukti, dampak, mitigasi cepat, dan solusi permanen. kwav tidak pernah mengubah kode.
 
 ## Isi
 
@@ -18,7 +17,7 @@ kwav adalah Agent Skill yang mengaudit proyek software dan menulis laporan: secu
 - [Cocok untuk proyek apa](#cocok-untuk-proyek-apa)
 - [Konfigurasi](#konfigurasi)
 - [Update](#update)
-- [Kontribusi](#kontribusi)
+- [Berkontribusi](#berkontribusi)
 
 ## Contoh laporan
 
@@ -157,7 +156,7 @@ Versi yang terpasang ada di `version` pada `skills/kwav/SKILL.md`. Bandingkan de
 - Plugin: `/plugin marketplace update kwav`, lalu update kwav dari `/plugin` dan mulai sesi baru.
 - Folder salinan: `git pull` di clone Anda, lalu salin ulang `skills/kwav` menimpa folder lama.
 
-## Kontribusi
+## Berkontribusi
 
 ```
 skills/kwav/          skill-nya: SKILL.md, modul, stack, template, proyek uji
