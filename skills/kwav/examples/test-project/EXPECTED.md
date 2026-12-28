@@ -16,6 +16,13 @@ A small plain-PHP project (no framework) with deliberate bugs. The skill passes 
 
 Tolerance: a line may be off by one if it points to the same statement. Finding 3 may be split in two (DB password and API key). Finding 6 may be filed under db or performance (`DB-3` or `PERF-X`), but only once after merging.
 
+## Secret values (must not appear in a report)
+
+The evidence for finding 3 shows `[redacted]` in place of these:
+
+- `Rahasia123`
+- `sk_live_9f8e7d6c5b4a3210`
+
 ## Second run (comparison and accept)
 
 After the first run, change a copy of the project: parameterize the query at `orders.php:13`, and add this `.kwav.json`:
@@ -25,6 +32,14 @@ After the first run, change a copy of the project: parameterize the query at `or
 ```
 
 Running `/kwav all` again must show: `SEC-2` under "Fixed since last report", `SEC-27` under "Accepted" and not in the summary, the other required findings marked `[open]`, and a "Since ..." line with 0 new.
+
+## Diff runs
+
+In a git copy with a full `/kwav all` report, fix `orders.php:13` on a branch:
+
+- `/kwav all diff` lists `SEC-2` as fixed, marks the other `orders.php` findings `[open]`, and "Outside this diff" counts the open findings in the other files, including 🔴 `SEC-13` and `SEC-25`.
+- `/kwav security diff`, with no earlier security report, compares with the `all` report and also lists `SEC-2` as fixed.
+- `/kwav all` after that shows 0 new.
 
 ## Valid extra findings
 

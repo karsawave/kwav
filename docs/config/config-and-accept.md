@@ -69,6 +69,16 @@ On a branch, `diff` limits the audit to files that git says changed (against `ma
 
 Other files are read for context, but findings are reported only in changed files. Diff mode needs a git repo.
 
+The report says what it left out, so a low count is not read as a clean project:
+
+```
+Audited files: 1 (orders.php)
+Summary: 🔴 0 · 🟠 0 · 🟡 1 · 🔵 0
+Outside this diff: 🔴 2 · 🟠 2 · 🟡 1 · 🔵 1 still open in files not audited, see all-<date>.md
+```
+
+One module also compares with `all` reports that ran it, so `/kwav security diff` after `/kwav all` can already list what you fixed.
+
 ## Other config fields
 
 ```json

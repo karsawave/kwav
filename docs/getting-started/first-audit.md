@@ -63,7 +63,7 @@ Permanent fix: Use a prepared statement.
 ```
 
 - `SEC-2` is the ID: module prefix plus the checklist item in [modules/security.md](../../skills/kwav/modules/security.md). It stays the same between runs.
-- `Location` points to a file and line, and `Evidence` quotes the code. A finding without evidence is not allowed in kwav.
+- `Location` points to a file and line, and `Evidence` quotes the code. Passwords and keys appear as `[redacted]`, so the report does not repeat them. A finding without evidence is not allowed in kwav.
 - `Quick mitigation` is what you can do today. `Permanent fix` uses the framework's own features when kwav knows the stack.
 
 Severity: 🔴 critical, 🟠 high, 🟡 medium, 🔵 low. "Fix order" at the end lists what to fix first across modules. "Not checked" lists what kwav could not confirm from the code, with a reason.

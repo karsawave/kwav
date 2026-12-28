@@ -101,9 +101,10 @@ Indonesian aliases work too: sistem, performa, kode, privasi, docs buat, gerbang
 
 1. Check for a git repo with `git rev-parse --is-inside-work-tree`. If it is not a git repo, say "Diff mode needs a git repo. This project is not one." and stop.
 2. Find the main branch: `main`, else `master`, else ask the user.
-3. Collect files: `git diff --name-only <main>...HEAD`, `git diff --name-only`, `git diff --name-only --cached`, and `git ls-files --others --exclude-standard`. Merge and dedupe.
+3. Collect files: `git diff --name-only <main>...HEAD`, `git diff --name-only`, `git diff --name-only --cached`, and `git ls-files --others --exclude-standard`. Merge and dedupe. Drop the reports folder and everything in `ignore`.
 4. Audit only those files. Other files may be read for context, but findings are reported only in changed files.
 5. If the list is empty, say "No changed files." and stop.
+6. Say what the report leaves out: write the "Audited files" and "Outside this diff" lines from the template, so a low count is not read as a clean project. Count "Outside this diff" from the baseline (see "Comparison with the previous report"): its open findings in files that were not audited. With no baseline, write "other files were not audited". Baseline findings with a `(missing)` location count there too, unless the diff adds that file.
 
 ## Audit flow
 
@@ -161,6 +162,7 @@ Every finding gets `<PREFIX>-<checklist item>` from the module file it comes fro
 - A merged finding lists every ID it covers in its title (`SEC-27, SEC-42`), first module first.
 - A finding about something missing (no tests, no README) has no line: write `Location: <expected path> (missing)`, for example `README.md (missing)`.
 - The same ID can appear in several files. A finding's identity is **ID + file path**; the line number may move between runs.
+- When one finding covers several files, `Location:` starts with one path and names the others after it. Keep the first path between runs while that file is affected. The finding is fixed only when every listed file is fixed.
 
 ## Accepted risks
 
@@ -180,7 +182,7 @@ Every finding gets `<PREFIX>-<checklist item>` from the module file it comes fro
 
 ## Comparison with the previous report
 
-1. Find the baseline in the reports folder for the same module (`<module>-*.md`, `all` compares with `all`): the newest report with `Mode: full` (`Mode: penuh`), updated in order by every later diff report (add its findings, remove the ones it lists as fixed). With no full report, use the diff reports alone. A diff report covers only changed files, so never use the last one as the whole baseline. If there is no report, skip this section.
+1. Find the baseline in the reports folder. For `all`, use the `all-*.md` reports. For one module, use its own reports plus every `all-*.md` that did not skip that module, and take only findings with that module's ID prefix. Order by date, then by the `-2`, `-3` suffix; on the same date a module report counts as newer than `all`. The baseline is the newest report with `Mode: full` (`Mode: penuh`), updated in order by every later diff report (add its findings, remove the ones it lists as fixed). With no full report, use the diff reports alone. A diff report covers only changed files, so never use the last one as the whole baseline. If there is no report, skip this section.
 2. Read the baseline findings (ID and `Location:` path). A previous report may be in either language: read `Lokasi:` as `Location:` and `[baru]`/`[masih]` as `[new]`/`[open]`. A report without IDs (kwav 1.0.x) cannot be compared: say so in one line and skip.
 3. Mark every current finding `[new]` or `[open]` after its title, by ID + file path.
 4. A previous finding counts as fixed only if it is missing now **and** its file was in this run's scope (same module ran, file not skipped, in diff mode the file is in the changed set). Otherwise it is neither fixed nor open: leave it out.
@@ -279,6 +281,7 @@ Install it from https://github.com/karsawave/kvemo then run /kwav history again.
 - Files kwav may write: reports in the `reports` folder, and `/kwav docs generate` output in `docs/`.
 - `/kwav docs generate` never overwrites. On a name clash, write with the suffix `.kwav-new.md`.
 - Never send code to external services.
+- Never write a secret value (password, API key, token, private key, connection string with a password) into a report, a generated document, or a message. Keep the variable name and the line, and replace the value with `[redacted]` (the same word in Indonesian reports). This applies to every finding whose evidence contains one, also when a previous report shows the value.
 - Never run commands that change the system (install, migrate, deploy, builds that write files). Read-only commands are fine: `git diff`, `git log`, `composer audit`, `npm audit` (if dependencies are already installed).
 - If context is ambiguous, ask the user first.
 - Anything that cannot be confirmed goes under "Not checked" with a reason.
@@ -329,5 +332,6 @@ Typography:
 3. No cliches from the lists above.
 4. Scan for em dashes, en dashes, ellipses, and curly quotes. Replace them all.
 5. Severity counts in the summary match the body.
+6. No secret value anywhere. Replace it with `[redacted]`.
 
 Fix before showing.

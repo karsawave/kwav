@@ -60,7 +60,7 @@ OWASP Top 10 based security audit. 51 items in 12 groups.
 
 ### Secrets & config
 
-25. **No hardcoded secrets.** Look for passwords, API keys, tokens, private keys as literals: `password = '...'`, `sk_live_`, `AKIA`, `api_key`, `-----BEGIN`. Production secrets in the repo = 🔴.
+25. **No hardcoded secrets.** Write the value as `[redacted]` in the evidence. Look for passwords, API keys, tokens, private keys as literals: `password = '...'`, `sk_live_`, `AKIA`, `api_key`, `-----BEGIN`. Production secrets in the repo = 🔴.
 26. **`.env` and `.git` not public, `.env` not committed.** Check `.gitignore`, `git ls-files | grep .env`, the web root (`public/`) has no `.env`.
 27. **Debug off in production.** `APP_DEBUG=true`, `CI_ENVIRONMENT = development`, `display_errors = On`, `define('DEBUG', true)` in production config = 🟠, raised to 🔴 if it shows credentials or stack traces publicly.
 28. **Key rotation.** A documented procedure for rotating secrets.

@@ -4,7 +4,8 @@ Usage: python test/check_report.py <report.md> [EXPECTED.md]
 
 A required finding passes when the report has a finding whose title lists
 the same ID, with the same severity, at the same file, and a line within
-one of the expected line range. Exit code 0 when all pass, 1 otherwise.
+one of the expected line range. The report must not contain any value listed
+under "Secret values". Exit code 0 when all pass, 1 otherwise.
 """
 import re
 import sys
@@ -29,6 +30,12 @@ def parse_expected(text):
         start, end = int(m.group(2)), int(m.group(3) or m.group(2))
         rows.append({"id": cells[1], "file": m.group(1), "lines": (start - 1, end + 1), "severity": sev})
     return rows
+
+
+def parse_secrets(text):
+    """Bullets under '## Secret values', empty if there is no such section."""
+    section = text.partition("## Secret values")[2].split("\n## ", 1)[0]
+    return re.findall(r"^- `([^`]+)`", section, re.M)
 
 
 def parse_report(text):
@@ -70,8 +77,11 @@ def main():
             f"{f['severity']} at {f['loc'][0]}:{f['loc'][1]}" if f["loc"] else f["severity"] + " with no location"
             for f in hits)
         print(f"FAIL  {row['id']:<7} {row['file']} expected {row['severity']}: {why}")
+    leaked = sum(secret in report for secret in parse_secrets(expected))
+    if leaked:
+        print(f"FAIL  {leaked} secret value(s) copied into the report, expected [redacted]")
     print(f"\n{len(findings)} findings in report, {failed} required finding(s) failed")
-    return 1 if failed else 0
+    return 1 if failed or leaked else 0
 
 
 if __name__ == "__main__":

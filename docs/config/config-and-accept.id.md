@@ -70,6 +70,16 @@ Di sebuah branch, `diff` membatasi audit ke file yang menurut git berubah (diban
 
 File lain tetap dibaca untuk konteks, tapi temuan hanya dilaporkan di file yang berubah. Mode diff butuh repo git.
 
+Laporannya menyebutkan apa yang tidak dicakup, supaya angka kecil tidak dikira proyeknya bersih:
+
+```
+File yang diaudit: 1 (orders.php)
+Ringkasan: 🔴 0 · 🟠 0 · 🟡 1 · 🔵 0
+Di luar diff ini: 🔴 2 · 🟠 2 · 🟡 1 · 🔵 1 masih ada di file yang tidak diaudit, lihat all-<tanggal>.md
+```
+
+Audit satu modul juga dibandingkan dengan laporan `all` yang menjalankan modul itu, jadi `/kwav security diff` setelah `/kwav all` sudah bisa mendaftar yang Anda perbaiki.
+
 ## Field config lainnya
 
 ```json

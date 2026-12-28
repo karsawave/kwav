@@ -64,8 +64,8 @@ Permanent fix: Always scope the query by owner (`WHERE id = ? AND user_id = ?`) 
 Module: security
 Location: config.php:10
 Evidence:
-    define('DB_PASS', 'Rahasia123');
-    define('PAYMENT_API_KEY', 'sk_live_9f8e7d6c5b4a3210');
+    define('DB_PASS', '[redacted]');
+    define('PAYMENT_API_KEY', '[redacted]');
 Impact: Anyone with repo access holds the production database password and a live payment key.
 Quick mitigation: Rotate the DB password and the payment key now.
 Permanent fix: Read secrets from environment variables (`getenv('DB_PASS')`), keep an `.env.example` with placeholders, and keep `.env` out of the repo.

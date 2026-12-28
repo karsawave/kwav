@@ -63,7 +63,7 @@ Solusi permanen: Pakai prepared statement.
 ```
 
 - `SEC-2` adalah ID: prefix modul ditambah nomor item checklist di [modules/security.md](../../skills/kwav/modules/security.md). ID ini tetap sama di setiap audit.
-- `Lokasi` menunjuk file dan baris, dan `Bukti` mengutip kodenya. kwav tidak boleh menulis temuan tanpa bukti.
+- `Lokasi` menunjuk file dan baris, dan `Bukti` mengutip kodenya. Password dan key ditulis `[redacted]`, jadi tidak tersalin ke laporan. kwav tidak boleh menulis temuan tanpa bukti.
 - `Mitigasi cepat` adalah yang bisa dilakukan hari ini. `Solusi permanen` memakai fitur bawaan framework kalau kwav mengenali stack-nya.
 
 Tingkat: 🔴 critical, 🟠 high, 🟡 medium, 🔵 low. "Urutan perbaikan" di akhir laporan berisi apa yang diperbaiki duluan, lintas modul. "Tidak dicek" berisi hal yang tidak bisa dipastikan dari kode, beserta alasannya.
