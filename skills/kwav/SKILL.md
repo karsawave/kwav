@@ -4,14 +4,14 @@ description: Use when the user types /kwav or asks to audit a project's security
 license: MIT
 allowed-tools: Read Grep Glob Bash(git rev-parse:*) Bash(git diff:*) Bash(git log:*) Bash(git ls-files:*) Bash(git status:*) Bash(composer audit:*) Bash(npm audit:*) Bash(go vet:*) Bash(govulncheck:*)
 metadata:
-  version: "1.5.0"
+  version: "1.5.1"
   author: karsawave
   repository: https://github.com/karsawave/kwav
 ---
 
 # kwav · Karsa Wave Audit
 
-Version 1.5.0. A project audit skill that only produces reports. kwav never changes code.
+Version 1.5.1. A project audit skill that only produces reports. kwav never changes code.
 
 ## Language
 
@@ -70,7 +70,7 @@ Unknown argument or invalid modifier: show the "Help" block and stop. Do not gue
 Show exactly this, in the report language (translate the descriptions for Indonesian, keep the commands):
 
 ```
-kwav · Karsa Wave Audit · version 1.5.0
+kwav · Karsa Wave Audit · version 1.5.1
 
 /kwav system          Architecture map, data flow, integrations, single points of failure
 /kwav security        OWASP-based security audit
@@ -208,6 +208,8 @@ kwav is the parent. `guide`, `gate`, `video`, and `history` run in a subagent wi
 | `/kwav history` | `kvemo` | `kvemo-historian` (kvemo plugin) | Finding history |
 
 kwav only hands off and relays. It never copies GuShot, kvgate, kvidi, or kvemo code, never writes their output itself, and does not apply `skip`, `accept`, or the comparison to them. None of these commands is part of `all`.
+
+Names below are short names. A skill or subagent installed as a plugin is listed with the plugin name in front: `kvemo:kvemo`, `kvemo:kvemo-historian`, `gushot:gushot-runner`, `kvidi:kvidi-editor`. Look for both forms and use the one that is listed. It counts as not installed only when neither form is listed.
 
 If the agent has no subagents (an agent without the Agent tool), run the skill inline instead and say so in one line.
 

@@ -6,7 +6,7 @@ Copy the structure below and replace everything in `<...>`. Drop sections that d
 
 ```
 kwav · Karsa Wave Audit · <module> · <project name>
-kwav version: 1.5.0 · Date: <YYYY-MM-DD> · Mode: full | diff
+kwav version: 1.5.1 · Date: <YYYY-MM-DD> · Mode: full | diff
 Detected stack: <language, framework, app type>
 Skipped modules: <module: one-line reason> (drop this line if none)
 Audited files: <n> (<paths, at most 10>) (diff only)

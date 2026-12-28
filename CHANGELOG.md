@@ -1,5 +1,8 @@
 # Changelog
 
+## kwav (Karsa Wave Audit) 1.5.1 · 2026-12-28
+- Fixed: `guide`, `gate`, `video`, and `history` also look for skills and subagents under their plugin names (`kvemo:kvemo-historian`), so a sibling installed as a plugin is not taken for missing
+
 ## kwav (Karsa Wave Audit) 1.5.0 · 2026-12-28
 - `/kwav history [ID or path]` (alias `riwayat`) hands off to the kvemo skill in the read-only `kvemo-historian` subagent: open findings and their age, fixed, back again, and acceptances about to expire
 - Fixed: after a `diff` report, the next run could mark old findings `[new]`. The baseline is now the last full report plus later diff reports
