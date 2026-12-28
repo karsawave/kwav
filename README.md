@@ -87,9 +87,10 @@ Download `kwav.skill` from [Releases](https://github.com/karsawave/kwav/releases
 /kwav gate main           merge gate with a verdict, via kvgate
 /kwav video app demo      video from this project, via kvidi
 /kwav history             findings over time, via kvemo
+/kwav map SEC-13          what a fix can touch, via kvmap
 ```
 
-Modules: `system`, `security`, `performance`, `code`, `test`, `db`, `ui`, `seo`, `infra`, `sdlc`, `privacy`, `docs`, plus `guide`, `gate`, `video`, `history`, and `all`.
+Modules: `system`, `security`, `performance`, `code`, `test`, `db`, `ui`, `seo`, `infra`, `sdlc`, `privacy`, `docs`, plus `guide`, `gate`, `video`, `history`, `map`, and `all`.
 
 Plain requests work too: "audit the security of this project", "check this PR's changes for performance problems".
 
@@ -97,7 +98,7 @@ Reports are written in your language (English or Indonesian) and saved to `docs/
 
 ## kwav and its sibling skills
 
-kwav is the parent for four related skills. `/kwav gate`, `/kwav guide`, `/kwav video`, and `/kwav history` hand the job to a subagent that works in its own context and returns only the result, so test runs, browser output, and render logs stay out of your conversation.
+kwav is the parent for five related skills. `/kwav gate`, `/kwav guide`, `/kwav video`, `/kwav history`, and `/kwav map` hand the job to a subagent that works in its own context and returns only the result, so test runs, browser output, and render logs stay out of your conversation.
 
 | Command | Skill | Subagent | Returns |
 |---|---|---|---|
@@ -105,8 +106,9 @@ kwav is the parent for four related skills. `/kwav gate`, `/kwav guide`, `/kwav 
 | `/kwav guide` | [GuShot](https://github.com/karsawave/gushot) | `gushot-runner` | capture summary: OK and failed shots, files written |
 | `/kwav video [request]` | [kvidi](https://github.com/karsawave/kvidi) | `kvidi-runner` | status, files to review, questions. kwav asks you for each approval |
 | `/kwav history [ID or path]` | [kvemo](https://github.com/karsawave/kvemo) | `kvemo-historian` | findings that are open, fixed, or back again, with dates |
+| `/kwav map [target]` | [kvmap](https://github.com/karsawave/kvmap) | `kvmap-navigator` | code that uses a symbol, file, or finding, and the tests that reach it |
 
-Use kwav for periodic audits of the whole project, kvgate before a merge or deploy, GuShot for user-guide screenshots, kvidi for videos, and kvemo to follow findings across audits. Install each sibling from its own repo. Details: [tutorial 3](docs/orchestration/gate-and-guide.md).
+Use kwav for periodic audits of the whole project, kvgate before a merge or deploy, GuShot for user-guide screenshots, kvidi for videos, kvemo to follow findings across audits, and kvmap to see what a fix can touch. Install each sibling from its own repo. Details: [tutorial 3](docs/orchestration/gate-and-guide.md).
 
 ## Documentation
 
@@ -114,7 +116,7 @@ Tutorials in [docs/](docs/README.md):
 
 1. [Your first audit](docs/getting-started/first-audit.md)
 2. [Config, accepted risks, and the next run](docs/config/config-and-accept.md)
-3. [kwav as the parent: gate, guide, video, and history](docs/orchestration/gate-and-guide.md)
+3. [kwav as the parent: gate, guide, video, history, and map](docs/orchestration/gate-and-guide.md)
 
 Changes per version: [CHANGELOG.md](CHANGELOG.md).
 

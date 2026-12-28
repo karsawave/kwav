@@ -1,8 +1,8 @@
-# 3. kwav sebagai parent: gate, guide, video, dan riwayat
+# 3. kwav sebagai parent: gate, guide, video, riwayat, dan peta
 
 [English](gate-and-guide.md) · **Bahasa Indonesia**
 
-kwav mengaudit seluruh proyek. Empat pekerjaan yang berkaitan punya skill sendiri: gerbang merge ([kvgate](https://github.com/karsawave/kvgate)), screenshot buku panduan ([GuShot](https://github.com/karsawave/gushot)), video ([kvidi](https://github.com/karsawave/kvidi)), dan riwayat temuan ([kvemo](https://github.com/karsawave/kvemo)). kwav adalah parent: `/kwav gate`, `/kwav guide`, `/kwav video`, dan `/kwav history` menyerahkan pekerjaannya ke subagent, yang bekerja di konteksnya sendiri dan hanya mengembalikan hasil.
+kwav mengaudit seluruh proyek. Lima pekerjaan yang berkaitan punya skill sendiri: gerbang merge ([kvgate](https://github.com/karsawave/kvgate)), screenshot buku panduan ([GuShot](https://github.com/karsawave/gushot)), video ([kvidi](https://github.com/karsawave/kvidi)), riwayat temuan ([kvemo](https://github.com/karsawave/kvemo)), dan peta ketergantungan kode ([kvmap](https://github.com/karsawave/kvmap)). kwav adalah parent: `/kwav gate`, `/kwav guide`, `/kwav video`, `/kwav history`, dan `/kwav map` menyerahkan pekerjaannya ke subagent, yang bekerja di konteksnya sendiri dan hanya mengembalikan hasil.
 
 ```mermaid
 flowchart TD
@@ -10,20 +10,22 @@ flowchart TD
     K -->|"/kwav guide"| S["skill gushot"] --> SA["subagent gushot-runner"]
     K -->|"/kwav video [permintaan]"| V["skill kvidi"] --> VA["subagent kvidi-runner"]
     K -->|"/kwav history [ID atau path]"| M["skill kvemo"] --> MA["subagent kvemo-historian"]
+    K -->|"/kwav map [target]"| P["skill kvmap"] --> PA["subagent kvmap-navigator"]
     GA -->|verdict dan temuan| K
     SA -->|ringkasan capture| K
     VA -->|pertanyaan dan persetujuan| K
     MA -->|riwayat temuan| K
+    PA -->|pemakai dan test| K
 ```
 
-Kenapa subagent: gate menjalankan test dan membaca seluruh diff, capture mencetak satu baris per screenshot, render menulis log panjang, dan riwayat membaca semua laporan yang tersimpan. Di subagent, output itu tidak masuk ke percakapan Anda. Yang Anda terima hanya verdict atau ringkasannya.
+Kenapa subagent: gate menjalankan test dan membaca seluruh diff, capture mencetak satu baris per screenshot, render menulis log panjang, riwayat membaca semua laporan yang tersimpan, dan peta mendaftar semua pemakai sebuah simbol. Di subagent, output itu tidak masuk ke percakapan Anda. Yang Anda terima hanya verdict atau ringkasannya.
 
-| | kwav | kvgate | GuShot | kvidi | kvemo |
-|---|---|---|---|---|---|
-| Pertanyaan yang dijawab | Apa yang lemah di proyek ini? | Boleh di-merge atau di-deploy? | Seperti apa tampilan tiap langkah panduan? | Bagaimana menunjukkan pekerjaan ini lewat video? | Apa yang terjadi pada sebuah temuan dari waktu ke waktu? |
-| Cakupan | seluruh proyek, atau `diff` | diff kerja, path, branch, `a..b`, commit, `full` | satu `gushot.json` | satu folder di `videos/` | laporan tersimpan di `docs/kwav/` |
-| Hasil | laporan di `docs/kwav/` | verdict: BLOCK, FIX BEFORE MERGE, OK WITH NOTES | file PNG, kerangka panduan (opsional) | file MP4 atau paket produksi di `out/` | temuan yang terbuka, diperbaiki, dan muncul lagi, dengan tanggalnya |
-| Subagent | (parent) | `kvgate-auditor`, read-only, guard hook | `gushot-runner` | `kvidi-runner`, dan `kvidi-editor` (hanya membaca) untuk naskah | `kvemo-historian`, read-only |
+| | kwav | kvgate | GuShot | kvidi | kvemo | kvmap |
+|---|---|---|---|---|---|---|
+| Pertanyaan yang dijawab | Apa yang lemah di proyek ini? | Boleh di-merge atau di-deploy? | Seperti apa tampilan tiap langkah panduan? | Bagaimana menunjukkan pekerjaan ini lewat video? | Apa yang terjadi pada sebuah temuan dari waktu ke waktu? | Apa yang bisa terkena perubahan ini? |
+| Cakupan | seluruh proyek, atau `diff` | diff kerja, path, branch, `a..b`, commit, `full` | satu `gushot.json` | satu folder di `videos/` | laporan tersimpan di `docs/kwav/` | simbol, file, `path:line`, atau ID temuan |
+| Hasil | laporan di `docs/kwav/` | verdict: BLOCK, FIX BEFORE MERGE, OK WITH NOTES | file PNG, kerangka panduan (opsional) | file MP4 atau paket produksi di `out/` | temuan yang terbuka, diperbaiki, dan muncul lagi, dengan tanggalnya | pemakai dan test dari target |
+| Subagent | (parent) | `kvgate-auditor`, read-only, guard hook | `gushot-runner` | `kvidi-runner`, dan `kvidi-editor` (hanya membaca) untuk naskah | `kvemo-historian`, read-only | `kvmap-navigator`, read-only |
 
 ## Pasang skill-nya
 
@@ -33,6 +35,7 @@ kwav tidak membawa semuanya. Pasang yang Anda pakai saja.
 - GuShot: `/plugin marketplace add karsawave/gushot`, lalu `/plugin install gushot@gushot`. Plugin ini sudah berisi agen `gushot-runner`.
 - kvidi: `/plugin marketplace add karsawave/kvidi`, lalu `/plugin install kvidi@kvidi`. Plugin ini sudah berisi agen `kvidi-runner` dan `kvidi-editor`. Kebutuhan render ada di README-nya.
 - kvemo: `/plugin marketplace add karsawave/kvemo`, lalu `/plugin install kvemo@kvemo`. Plugin ini sudah berisi agen `kvemo-historian`.
+- kvmap: `/plugin marketplace add karsawave/kvmap`, lalu `/plugin install kvmap@kvmap`. Plugin ini sudah berisi agen `kvmap-navigator`. kvmap juga butuh Graphify: `uv tool install graphifyy`.
 
 Kalau salah satu skill belum terpasang, perintahnya menampilkan tempat memasangnya lalu berhenti.
 
@@ -91,6 +94,16 @@ File-nya ada di `videos/<slug>/`, jadi bisa dilanjutkan di hari lain. Instruksi 
 ```
 
 `/kwav history` sama saja. kvemo membaca laporan di `docs/kwav/` lalu menunjukkan temuan yang terbuka dan sejak kapan, yang diperbaiki, yang muncul lagi, dan penerimaan yang habis dalam 30 hari. kvemo tidak mengaudit dan tidak mengubah apa pun, jadi simpan laporannya: itulah satu-satunya penyimpanannya.
+
+## Melihat dampak perbaikan
+
+```
+/kwav peta               kode yang paling banyak dipakai
+/kwav peta SEC-13        pemakai kode di sebuah temuan
+/kwav peta src/api       pemakai sebuah folder, file, atau simbol
+```
+
+`/kwav map` sama saja. kvmap menampilkan kode yang memakai target dan test yang menjangkaunya, jadi Anda tahu apa yang perlu dicek setelah perbaikan. Graphify mengurai kode secara lokal, tanpa LLM, dan tidak ada yang ditulis ke proyek. Panggilan lewat route atau template bisa terlewat: nol pemakai bukan berarti tidak terpakai.
 
 ## Agen tanpa subagent
 
