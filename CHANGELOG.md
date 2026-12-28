@@ -1,5 +1,8 @@
 # Changelog
 
+## kwav (Karsa Wave Audit) 1.5.2 · 2026-12-28
+- Docs: tutorial 3 compares kvemo with the other sibling skills
+
 ## kwav (Karsa Wave Audit) 1.5.1 · 2026-12-28
 - Fixed: `guide`, `gate`, `video`, and `history` also look for skills and subagents under their plugin names (`kvemo:kvemo-historian`), so a sibling installed as a plugin is not taken for missing
 
