@@ -16,14 +16,14 @@ flowchart TD
     MA -->|finding history| K
 ```
 
-Why a subagent: a gate runs tests and reads the whole diff, a capture prints a line per screenshot, and a render writes long logs. In a subagent that output stays out of your conversation. You get the verdict or the summary.
+Why a subagent: a gate runs tests and reads the whole diff, a capture prints a line per screenshot, a render writes long logs, and a history reads every saved report. In a subagent that output stays out of your conversation. You get the verdict or the summary.
 
-| | kwav | kvgate | GuShot | kvidi |
-|---|---|---|---|---|
-| Question it answers | What is weak in this project? | Can this change be merged or deployed? | What does each step of the guide look like? | How do I show this work in a video? |
-| Scope | whole project, or `diff` | working diff, path, branch, `a..b`, commit, `full` | one `gushot.json` | one folder in `videos/` |
-| Output | report in `docs/kwav/` | verdict: BLOCK, FIX BEFORE MERGE, OK WITH NOTES | PNG files, optional guide skeleton | MP4 files or a production package in `out/` |
-| Subagent | (parent) | `kvgate-auditor`, read-only, guard hook | `gushot-runner` | `kvidi-runner`, and `kvidi-editor` (read-only) for scripts |
+| | kwav | kvgate | GuShot | kvidi | kvemo |
+|---|---|---|---|---|---|
+| Question it answers | What is weak in this project? | Can this change be merged or deployed? | What does each step of the guide look like? | How do I show this work in a video? | What happened to a finding over time? |
+| Scope | whole project, or `diff` | working diff, path, branch, `a..b`, commit, `full` | one `gushot.json` | one folder in `videos/` | saved reports in `docs/kwav/` |
+| Output | report in `docs/kwav/` | verdict: BLOCK, FIX BEFORE MERGE, OK WITH NOTES | PNG files, optional guide skeleton | MP4 files or a production package in `out/` | open, fixed, and returned findings, with dates |
+| Subagent | (parent) | `kvgate-auditor`, read-only, guard hook | `gushot-runner` | `kvidi-runner`, and `kvidi-editor` (read-only) for scripts | `kvemo-historian`, read-only |
 
 ## Install the skills
 

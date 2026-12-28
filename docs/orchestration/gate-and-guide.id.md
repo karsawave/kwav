@@ -16,14 +16,14 @@ flowchart TD
     MA -->|riwayat temuan| K
 ```
 
-Kenapa subagent: gate menjalankan test dan membaca seluruh diff, capture mencetak satu baris per screenshot, dan render menulis log panjang. Di subagent, output itu tidak masuk ke percakapan Anda. Yang Anda terima hanya verdict atau ringkasannya.
+Kenapa subagent: gate menjalankan test dan membaca seluruh diff, capture mencetak satu baris per screenshot, render menulis log panjang, dan riwayat membaca semua laporan yang tersimpan. Di subagent, output itu tidak masuk ke percakapan Anda. Yang Anda terima hanya verdict atau ringkasannya.
 
-| | kwav | kvgate | GuShot | kvidi |
-|---|---|---|---|---|
-| Pertanyaan yang dijawab | Apa yang lemah di proyek ini? | Boleh di-merge atau di-deploy? | Seperti apa tampilan tiap langkah panduan? | Bagaimana menunjukkan pekerjaan ini lewat video? |
-| Cakupan | seluruh proyek, atau `diff` | diff kerja, path, branch, `a..b`, commit, `full` | satu `gushot.json` | satu folder di `videos/` |
-| Hasil | laporan di `docs/kwav/` | verdict: BLOCK, FIX BEFORE MERGE, OK WITH NOTES | file PNG, kerangka panduan (opsional) | file MP4 atau paket produksi di `out/` |
-| Subagent | (parent) | `kvgate-auditor`, read-only, guard hook | `gushot-runner` | `kvidi-runner`, dan `kvidi-editor` (hanya membaca) untuk naskah |
+| | kwav | kvgate | GuShot | kvidi | kvemo |
+|---|---|---|---|---|---|
+| Pertanyaan yang dijawab | Apa yang lemah di proyek ini? | Boleh di-merge atau di-deploy? | Seperti apa tampilan tiap langkah panduan? | Bagaimana menunjukkan pekerjaan ini lewat video? | Apa yang terjadi pada sebuah temuan dari waktu ke waktu? |
+| Cakupan | seluruh proyek, atau `diff` | diff kerja, path, branch, `a..b`, commit, `full` | satu `gushot.json` | satu folder di `videos/` | laporan tersimpan di `docs/kwav/` |
+| Hasil | laporan di `docs/kwav/` | verdict: BLOCK, FIX BEFORE MERGE, OK WITH NOTES | file PNG, kerangka panduan (opsional) | file MP4 atau paket produksi di `out/` | temuan yang terbuka, diperbaiki, dan muncul lagi, dengan tanggalnya |
+| Subagent | (parent) | `kvgate-auditor`, read-only, guard hook | `gushot-runner` | `kvidi-runner`, dan `kvidi-editor` (hanya membaca) untuk naskah | `kvemo-historian`, read-only |
 
 ## Pasang skill-nya
 
