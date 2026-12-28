@@ -1,17 +1,19 @@
-# 3. kwav as the parent: gate, guide, and video
+# 3. kwav as the parent: gate, guide, video, and history
 
 **English** · [Bahasa Indonesia](gate-and-guide.id.md)
 
-kwav audits a whole project. Three related jobs live in their own skills: a merge gate ([kvgate](https://github.com/karsawave/kvgate)), user-guide screenshots ([GuShot](https://github.com/karsawave/gushot)), and videos ([kvidi](https://github.com/karsawave/kvidi)). kwav is the parent: `/kwav gate`, `/kwav guide`, and `/kwav video` hand the job to a subagent, which works in its own context and returns only the result.
+kwav audits a whole project. Four related jobs live in their own skills: a merge gate ([kvgate](https://github.com/karsawave/kvgate)), user-guide screenshots ([GuShot](https://github.com/karsawave/gushot)), videos ([kvidi](https://github.com/karsawave/kvidi)), and finding history ([kvemo](https://github.com/karsawave/kvemo)). kwav is the parent: `/kwav gate`, `/kwav guide`, `/kwav video`, and `/kwav history` hand the job to a subagent, which works in its own context and returns only the result.
 
 ```mermaid
 flowchart TD
     K["kwav (parent)"] -->|"/kwav gate [target]"| G["kvgate skill"] --> GA["kvgate-auditor subagent"]
     K -->|"/kwav guide"| S["gushot skill"] --> SA["gushot-runner subagent"]
     K -->|"/kwav video [request]"| V["kvidi skill"] --> VA["kvidi-runner subagent"]
+    K -->|"/kwav history [ID or path]"| M["kvemo skill"] --> MA["kvemo-historian subagent"]
     GA -->|verdict and findings| K
     SA -->|capture summary| K
     VA -->|questions and approvals| K
+    MA -->|finding history| K
 ```
 
 Why a subagent: a gate runs tests and reads the whole diff, a capture prints a line per screenshot, and a render writes long logs. In a subagent that output stays out of your conversation. You get the verdict or the summary.
@@ -30,6 +32,7 @@ kwav does not bundle them. Install only the ones you use.
 - kvgate: see its README. In Claude Code, `bash install.sh` from a clone installs the skill, the `kvgate-auditor` agent, and the guard hook. Register the hook as its README says.
 - GuShot: `/plugin marketplace add karsawave/gushot`, then `/plugin install gushot@gushot`. The plugin includes the `gushot-runner` agent.
 - kvidi: `/plugin marketplace add karsawave/kvidi`, then `/plugin install kvidi@kvidi`. The plugin includes the `kvidi-runner` and `kvidi-editor` agents. Its README lists what rendering needs.
+- kvemo: `/plugin marketplace add karsawave/kvemo`, then `/plugin install kvemo@kvemo`. The plugin includes the `kvemo-historian` agent.
 
 If a skill is missing, the command says where to get it and stops.
 
@@ -78,6 +81,16 @@ The app must be running, and passwords come from environment variables (`{{APP_P
 kvidi stops several times for you: at the script, the audio, and the preview. A demo or tutorial also stops at `demo.yaml`, the list of steps to record, and skips the audio stop when it has no narration. The subagent cannot ask you itself, so kwav shows you the file, asks, and passes your answer on. It never approves for you, and each approval covers one stage only. If the file changed after you saw it, you are asked again.
 
 The files are in `videos/<slug>/`, so you can stop and continue another day. kvidi's instructions and reports are in Indonesian. Generated narration sends the script to Google; kwav tells you before that happens. Nothing is uploaded.
+
+## See the history
+
+```
+/kwav history            overview of all saved reports
+/kwav history SEC-13     timeline of one finding ID
+/kwav history src/api    findings in matching paths
+```
+
+`/kwav riwayat` works too. kvemo reads the reports in `docs/kwav/` and shows what is open and since when, what was fixed, what came back, and which acceptances expire within 30 days. It does not audit and changes nothing, so keep the reports: they are its only storage.
 
 ## Agents without subagents
 

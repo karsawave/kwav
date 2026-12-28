@@ -41,7 +41,7 @@ $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
 /kwav all
 ```
 
-kwav finds the newest `all-*.md` in `docs/kwav/` and compares by ID and file path. If the line number moves, it is still the same finding. The report now has:
+kwav finds the last full `all-*.md` in `docs/kwav/`, adds any later `diff` reports, and compares by ID and file path. If the line number moves, it is still the same finding. The report now has:
 
 ```
 Summary: 🔴 2 · 🟠 ...
@@ -95,4 +95,4 @@ Every field has an Indonesian alias (`laporan`, `visibilitas`, `bahasa`, `terima
 
 ## Next
 
-[3. kwav as the parent: gate, guide, and video](../orchestration/gate-and-guide.md)
+[3. kwav as the parent: gate, guide, video, and history](../orchestration/gate-and-guide.md)

@@ -33,6 +33,7 @@ Read the arguments after `/kwav`. Normalize Indonesian aliases first, then route
 | `buat` (after `docs`) | `generate` |
 | `publik` / `privat` | `public` / `private` |
 | `gerbang` | `gate` |
+| `riwayat` | `history` |
 
 | Command | Action |
 |---|---|
@@ -54,11 +55,12 @@ Read the arguments after `/kwav`. Normalize Indonesian aliases first, then route
 | `/kwav guide` | See "Guide delegation" |
 | `/kwav gate [target]` | See "Gate delegation" |
 | `/kwav video [request]` | See "Video delegation" |
+| `/kwav history [ID or path]` | See "History delegation" |
 | `/kwav all` | See "All mode" |
 
 Modifiers:
-- `diff` works with any audit module. Not valid with `docs generate`, `guide`, `gate`, or `video`.
-- Everything after `gate` is kvgate's target, and everything after `video` is kvidi's request. Both are passed through unchanged; do not treat them as unknown arguments.
+- `diff` works with any audit module. Not valid with `docs generate`, `guide`, `gate`, `video`, or `history`.
+- Everything after `gate` is kvgate's target, everything after `video` is kvidi's request, and everything after `history` is kvemo's search. All are passed through unchanged; do not treat them as unknown arguments.
 - `public`/`private` only apply to `seo` and `all`, and can be combined with `diff` (example: `/kwav seo private diff`).
 
 Unknown argument or invalid modifier: show the "Help" block and stop. Do not guess.
@@ -86,12 +88,13 @@ kwav · Karsa Wave Audit · version 1.4.1
 /kwav guide           Illustrated user guide via the GuShot skill
 /kwav gate [target]   Merge/deploy gate with a verdict via the kvgate skill
 /kwav video [request] Video or app demo from this project via the kvidi skill
+/kwav history [ID]    Open, fixed, and returning findings over time via the kvemo skill
 /kwav all             All relevant modules, starting with system
 
 Add "diff" to audit changed files only. Example: /kwav security diff
 Mark a site public/private for seo: /kwav seo private, /kwav all private,
 or "visibility" in .kwav.json
-Indonesian aliases work too: sistem, performa, kode, privasi, docs buat, gerbang.
+Indonesian aliases work too: sistem, performa, kode, privasi, docs buat, gerbang, riwayat.
 ```
 
 ## Diff mode
@@ -177,12 +180,12 @@ Every finding gets `<PREFIX>-<checklist item>` from the module file it comes fro
 
 ## Comparison with the previous report
 
-1. Find the newest report in the reports folder for the same module (`<module>-*.md`, `all` compares with `all`). If there is none, skip this section.
-2. Read its findings (ID and `Location:` path). The previous report may be in either language: read `Lokasi:` as `Location:` and `[baru]`/`[masih]` as `[new]`/`[open]`. A report without IDs (kwav 1.0.x) cannot be compared: say so in one line and skip.
+1. Find the baseline in the reports folder for the same module (`<module>-*.md`, `all` compares with `all`): the newest report with `Mode: full` (`Mode: penuh`), updated in order by every later diff report (add its findings, remove the ones it lists as fixed). With no full report, use the diff reports alone. A diff report covers only changed files, so never use the last one as the whole baseline. If there is no report, skip this section.
+2. Read the baseline findings (ID and `Location:` path). A previous report may be in either language: read `Lokasi:` as `Location:` and `[baru]`/`[masih]` as `[new]`/`[open]`. A report without IDs (kwav 1.0.x) cannot be compared: say so in one line and skip.
 3. Mark every current finding `[new]` or `[open]` after its title, by ID + file path.
 4. A previous finding counts as fixed only if it is missing now **and** its file was in this run's scope (same module ran, file not skipped, in diff mode the file is in the changed set). Otherwise it is neither fixed nor open: leave it out.
 5. A previous finding now covered by `accept` is listed under "Accepted", not as fixed.
-6. Add the comparison line under the summary and the "Fixed since last report" list (see the template).
+6. Add the comparison line under the summary, naming the newest report in the baseline, and the "Fixed since last report" list (see the template).
 
 ## All mode
 
@@ -193,15 +196,16 @@ Every finding gets `<PREFIX>-<checklist item>` from the module file it comes fro
 
 ## Parent and subagents
 
-kwav is the parent. `guide`, `gate`, and `video` run in a subagent with its own context, so browser, audit, and render output never fills the main conversation:
+kwav is the parent. `guide`, `gate`, `video`, and `history` run in a subagent with its own context, so browser, audit, and render output and old reports never fill the main conversation:
 
 | Command | Skill | Subagent | Returns |
 |---|---|---|---|
 | `/kwav guide` | `gushot` | `gushot-runner` (GuShot plugin) | Short capture summary |
 | `/kwav gate` | `kvgate` | `kvgate-auditor` (kvgate install) | Verdict and findings |
 | `/kwav video` | `kvidi` | `kvidi-runner`, `kvidi-editor` (kvidi plugin) | Status, files to review, questions |
+| `/kwav history` | `kvemo` | `kvemo-historian` (kvemo plugin) | Finding history |
 
-kwav only hands off and relays. It never copies GuShot, kvgate, or kvidi code, never writes their output itself, and does not apply `skip`, `accept`, or the comparison to them. None of these commands is part of `all`.
+kwav only hands off and relays. It never copies GuShot, kvgate, kvidi, or kvemo code, never writes their output itself, and does not apply `skip`, `accept`, or the comparison to them. None of these commands is part of `all`.
 
 If the agent has no subagents (an agent without the Agent tool), run the skill inline instead and say so in one line.
 
@@ -254,6 +258,20 @@ Install it from https://github.com/karsawave/kvidi then run /kwav video again.
    - `blocked` or `done`: show the summary as is and stop.
 5. Before generated narration, tell the user that the script is sent to Google, and pass on their answer.
 6. Continue the same subagent if the agent allows it. Otherwise start a new one with the video folder and the last summary; the state is in `videos/<slug>/`.
+
+## History delegation
+
+`/kwav history [ID or path]` shows findings over time through kvemo (Karsa Wave Memory): open since when, fixed, back again, and acceptances about to expire. It reads saved reports and does not audit.
+
+1. Check that the `kvemo` skill is available. If not, show this (in the report language) and stop:
+
+```
+The kvemo skill is not installed.
+Install it from https://github.com/karsawave/kvemo then run /kwav history again.
+```
+
+2. Start the `kvemo-historian` subagent with the project folder, the ID or path if given, and the report language. If that agent is not installed, start a general-purpose subagent and tell it to use the `kvemo` skill, change nothing, and return the same summary.
+3. Show its result as is. Do not write a kwav report for it.
 
 ## Fixed rules
 

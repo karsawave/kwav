@@ -1,17 +1,19 @@
-# 3. kwav sebagai parent: gate, guide, dan video
+# 3. kwav sebagai parent: gate, guide, video, dan riwayat
 
 [English](gate-and-guide.md) · **Bahasa Indonesia**
 
-kwav mengaudit seluruh proyek. Tiga pekerjaan yang berkaitan punya skill sendiri: gerbang merge ([kvgate](https://github.com/karsawave/kvgate)), screenshot buku panduan ([GuShot](https://github.com/karsawave/gushot)), dan video ([kvidi](https://github.com/karsawave/kvidi)). kwav adalah parent: `/kwav gate`, `/kwav guide`, dan `/kwav video` menyerahkan pekerjaannya ke subagent, yang bekerja di konteksnya sendiri dan hanya mengembalikan hasil.
+kwav mengaudit seluruh proyek. Empat pekerjaan yang berkaitan punya skill sendiri: gerbang merge ([kvgate](https://github.com/karsawave/kvgate)), screenshot buku panduan ([GuShot](https://github.com/karsawave/gushot)), video ([kvidi](https://github.com/karsawave/kvidi)), dan riwayat temuan ([kvemo](https://github.com/karsawave/kvemo)). kwav adalah parent: `/kwav gate`, `/kwav guide`, `/kwav video`, dan `/kwav history` menyerahkan pekerjaannya ke subagent, yang bekerja di konteksnya sendiri dan hanya mengembalikan hasil.
 
 ```mermaid
 flowchart TD
     K["kwav (parent)"] -->|"/kwav gate [target]"| G["skill kvgate"] --> GA["subagent kvgate-auditor"]
     K -->|"/kwav guide"| S["skill gushot"] --> SA["subagent gushot-runner"]
     K -->|"/kwav video [permintaan]"| V["skill kvidi"] --> VA["subagent kvidi-runner"]
+    K -->|"/kwav history [ID atau path]"| M["skill kvemo"] --> MA["subagent kvemo-historian"]
     GA -->|verdict dan temuan| K
     SA -->|ringkasan capture| K
     VA -->|pertanyaan dan persetujuan| K
+    MA -->|riwayat temuan| K
 ```
 
 Kenapa subagent: gate menjalankan test dan membaca seluruh diff, capture mencetak satu baris per screenshot, dan render menulis log panjang. Di subagent, output itu tidak masuk ke percakapan Anda. Yang Anda terima hanya verdict atau ringkasannya.
@@ -25,11 +27,12 @@ Kenapa subagent: gate menjalankan test dan membaca seluruh diff, capture menceta
 
 ## Pasang skill-nya
 
-kwav tidak membawa ketiganya. Pasang yang Anda pakai saja.
+kwav tidak membawa semuanya. Pasang yang Anda pakai saja.
 
 - kvgate: lihat README-nya. Di Claude Code, `bash install.sh` dari hasil clone memasang skill, agen `kvgate-auditor`, dan guard hook. Daftarkan hook-nya sesuai README.
 - GuShot: `/plugin marketplace add karsawave/gushot`, lalu `/plugin install gushot@gushot`. Plugin ini sudah berisi agen `gushot-runner`.
 - kvidi: `/plugin marketplace add karsawave/kvidi`, lalu `/plugin install kvidi@kvidi`. Plugin ini sudah berisi agen `kvidi-runner` dan `kvidi-editor`. Kebutuhan render ada di README-nya.
+- kvemo: `/plugin marketplace add karsawave/kvemo`, lalu `/plugin install kvemo@kvemo`. Plugin ini sudah berisi agen `kvemo-historian`.
 
 Kalau salah satu skill belum terpasang, perintahnya menampilkan tempat memasangnya lalu berhenti.
 
@@ -78,6 +81,16 @@ Aplikasinya harus sedang jalan, dan password diambil dari variabel environment (
 kvidi berhenti beberapa kali untuk Anda: di naskah, audio, dan pratinjau. Demo dan tutorial juga berhenti di `demo.yaml`, daftar langkah yang direkam, dan melewati audio kalau tanpa narasi. Subagent tidak bisa bertanya langsung, jadi kwav menampilkan file-nya, bertanya, lalu meneruskan jawaban Anda. kwav tidak pernah menyetujui atas nama Anda, dan satu persetujuan hanya berlaku untuk satu tahap. Kalau file berubah setelah Anda lihat, Anda ditanya lagi.
 
 File-nya ada di `videos/<slug>/`, jadi bisa dilanjutkan di hari lain. Instruksi dan laporan kvidi berbahasa Indonesia. Narasi buatan mengirim naskah ke Google, dan kwav memberi tahu sebelum itu terjadi. Tidak ada yang diunggah.
+
+## Melihat riwayat
+
+```
+/kwav riwayat            ringkasan semua laporan yang tersimpan
+/kwav riwayat SEC-13     linimasa satu ID temuan
+/kwav riwayat src/api    temuan di path yang cocok
+```
+
+`/kwav history` sama saja. kvemo membaca laporan di `docs/kwav/` lalu menunjukkan temuan yang terbuka dan sejak kapan, yang diperbaiki, yang muncul lagi, dan penerimaan yang habis dalam 30 hari. kvemo tidak mengaudit dan tidak mengubah apa pun, jadi simpan laporannya: itulah satu-satunya penyimpanannya.
 
 ## Agen tanpa subagent
 

@@ -42,7 +42,7 @@ $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
 /kwav all
 ```
 
-kwav mencari `all-*.md` terbaru di `docs/kwav/` lalu membandingkan berdasarkan ID dan path file. Kalau nomor baris bergeser, temuannya tetap dianggap sama. Laporannya sekarang berisi:
+kwav mencari `all-*.md` penuh yang terakhir di `docs/kwav/`, menambahkan laporan `diff` setelahnya, lalu membandingkan berdasarkan ID dan path file. Kalau nomor baris bergeser, temuannya tetap dianggap sama. Laporannya sekarang berisi:
 
 ```
 Ringkasan: 🔴 2 · 🟠 ...
@@ -96,4 +96,4 @@ Contoh lengkap: [kwav.json.example](../../skills/kwav/templates/kwav.json.exampl
 
 ## Berikutnya
 
-[3. kwav sebagai parent: gate, guide, dan video](../orchestration/gate-and-guide.id.md)
+[3. kwav sebagai parent: gate, guide, video, dan riwayat](../orchestration/gate-and-guide.id.md)

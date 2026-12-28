@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- `/kwav history [ID or path]` (alias `riwayat`) hands off to the kvemo skill in the read-only `kvemo-historian` subagent: open findings and their age, fixed, back again, and acceptances about to expire
+- Fixed: after a `diff` report, the next run could mark old findings `[new]`. The baseline is now the last full report plus later diff reports
 - `/kwav video [request]` hands off to the kvidi skill in the `kvidi-runner` subagent: Shorts, long-video packages, app demos, and app tutorials. kwav asks you for each approval and never approves for you
 - `/kwav video` has each script checked by the read-only `kvidi-editor` subagent before it asks for your approval
 - Docs: kvgate is installed with `install.sh`

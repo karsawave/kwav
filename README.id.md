@@ -13,7 +13,7 @@ kwav (Karsa Wave Audit) adalah Agent Skill yang mengaudit proyek software dan me
 - [Contoh laporan](#contoh-laporan)
 - [Pasang](#pasang)
 - [Pakai](#pakai)
-- [kwav, kvgate, GuShot, dan kvidi](#kwav-kvgate-gushot-dan-kvidi)
+- [kwav dan skill saudaranya](#kwav-dan-skill-saudaranya)
 - [Dokumentasi](#dokumentasi)
 - [Cocok untuk proyek apa](#cocok-untuk-proyek-apa)
 - [Konfigurasi](#konfigurasi)
@@ -80,6 +80,7 @@ Perintah resmi berbahasa Inggris. Alias Bahasa Indonesia juga bisa dipakai.
 /kwav docs buat           tulis README, arsitektur, API, ERD, runbook ke docs/
 /kwav gerbang main        gerbang merge dengan verdict, lewat kvgate
 /kwav video demo app      video dari proyek ini, lewat kvidi
+/kwav riwayat             temuan dari waktu ke waktu, lewat kvemo
 ```
 
 | Resmi | Alias |
@@ -91,23 +92,25 @@ Perintah resmi berbahasa Inggris. Alias Bahasa Indonesia juga bisa dipakai.
 | `docs generate` | `docs buat` |
 | `public` / `private` | `publik` / `privat` |
 | `gate` | `gerbang` |
+| `history` | `riwayat` |
 | `video` | sama |
 
 Permintaan biasa juga bisa: "audit keamanan proyek ini", "cek perubahan di PR ini dari sisi performa".
 
 Laporan disimpan di `docs/kwav/<modul>-<YYYY-MM-DD>.md`.
 
-## kwav, kvgate, GuShot, dan kvidi
+## kwav dan skill saudaranya
 
-kwav adalah parent untuk tiga skill terkait. `/kwav gate`, `/kwav guide`, dan `/kwav video` menyerahkan pekerjaan ke subagent yang bekerja di konteksnya sendiri dan hanya mengembalikan hasil, jadi output test, browser, dan render tidak masuk ke percakapan Anda.
+kwav adalah parent untuk empat skill terkait. `/kwav gate`, `/kwav guide`, `/kwav video`, dan `/kwav history` menyerahkan pekerjaan ke subagent yang bekerja di konteksnya sendiri dan hanya mengembalikan hasil, jadi output test, browser, dan render tidak masuk ke percakapan Anda.
 
 | Perintah | Skill | Subagent | Hasil |
 |---|---|---|---|
 | `/kwav gate [target]` (`gerbang`) | [kvgate](https://github.com/karsawave/kvgate) | `kvgate-auditor` | BLOCK, FIX BEFORE MERGE, atau OK WITH NOTES, dengan temuannya |
 | `/kwav guide` | [GuShot](https://github.com/karsawave/gushot) | `gushot-runner` | ringkasan capture: shot yang OK dan gagal, file yang ditulis |
 | `/kwav video [permintaan]` | [kvidi](https://github.com/karsawave/kvidi) | `kvidi-runner` | status, file yang perlu ditinjau, pertanyaan. kwav meminta setiap persetujuan kepada Anda |
+| `/kwav history [ID atau path]` (`riwayat`) | [kvemo](https://github.com/karsawave/kvemo) | `kvemo-historian` | temuan yang terbuka, diperbaiki, atau muncul lagi, dengan tanggalnya |
 
-Pakai kwav untuk audit berkala seluruh proyek, kvgate sebelum merge atau deploy, GuShot untuk screenshot buku panduan, dan kvidi untuk video. Pasang masing-masing dari repo-nya sendiri. Detailnya: [tutorial 3](docs/orchestration/gate-and-guide.id.md).
+Pakai kwav untuk audit berkala seluruh proyek, kvgate sebelum merge atau deploy, GuShot untuk screenshot buku panduan, kvidi untuk video, dan kvemo untuk mengikuti temuan antar audit. Pasang masing-masing dari repo-nya sendiri. Detailnya: [tutorial 3](docs/orchestration/gate-and-guide.id.md).
 
 ## Dokumentasi
 
@@ -115,7 +118,7 @@ Tutorial di [docs/](docs/README.id.md):
 
 1. [Audit pertama](docs/getting-started/first-audit.id.md)
 2. [Config, risiko yang diterima, dan audit berikutnya](docs/config/config-and-accept.id.md)
-3. [kwav sebagai parent: gate, guide, dan video](docs/orchestration/gate-and-guide.id.md)
+3. [kwav sebagai parent: gate, guide, video, dan riwayat](docs/orchestration/gate-and-guide.id.md)
 
 Perubahan per versi: [CHANGELOG.md](CHANGELOG.md) (bahasa Inggris).
 

@@ -13,7 +13,7 @@ kwav (Karsa Wave Audit) is an Agent Skill that audits a software project and wri
 - [What a report looks like](#what-a-report-looks-like)
 - [Install](#install)
 - [Usage](#usage)
-- [kwav, kvgate, GuShot, and kvidi](#kwav-kvgate-gushot-and-kvidi)
+- [kwav and its sibling skills](#kwav-and-its-sibling-skills)
 - [Documentation](#documentation)
 - [Which projects it fits](#which-projects-it-fits)
 - [Config](#config)
@@ -86,25 +86,27 @@ Download `kwav.skill` from [Releases](https://github.com/karsawave/kwav/releases
 /kwav docs generate       write README, architecture, API, ERD, runbook into docs/
 /kwav gate main           merge gate with a verdict, via kvgate
 /kwav video app demo      video from this project, via kvidi
+/kwav history             findings over time, via kvemo
 ```
 
-Modules: `system`, `security`, `performance`, `code`, `test`, `db`, `ui`, `seo`, `infra`, `sdlc`, `privacy`, `docs`, plus `guide`, `gate`, `video`, and `all`.
+Modules: `system`, `security`, `performance`, `code`, `test`, `db`, `ui`, `seo`, `infra`, `sdlc`, `privacy`, `docs`, plus `guide`, `gate`, `video`, `history`, and `all`.
 
 Plain requests work too: "audit the security of this project", "check this PR's changes for performance problems".
 
 Reports are written in your language (English or Indonesian) and saved to `docs/kwav/<module>-<YYYY-MM-DD>.md`.
 
-## kwav, kvgate, GuShot, and kvidi
+## kwav and its sibling skills
 
-kwav is the parent for three related skills. `/kwav gate`, `/kwav guide`, and `/kwav video` hand the job to a subagent that works in its own context and returns only the result, so test runs, browser output, and render logs stay out of your conversation.
+kwav is the parent for four related skills. `/kwav gate`, `/kwav guide`, `/kwav video`, and `/kwav history` hand the job to a subagent that works in its own context and returns only the result, so test runs, browser output, and render logs stay out of your conversation.
 
 | Command | Skill | Subagent | Returns |
 |---|---|---|---|
 | `/kwav gate [target]` | [kvgate](https://github.com/karsawave/kvgate) | `kvgate-auditor` | BLOCK, FIX BEFORE MERGE, or OK WITH NOTES, with findings |
 | `/kwav guide` | [GuShot](https://github.com/karsawave/gushot) | `gushot-runner` | capture summary: OK and failed shots, files written |
 | `/kwav video [request]` | [kvidi](https://github.com/karsawave/kvidi) | `kvidi-runner` | status, files to review, questions. kwav asks you for each approval |
+| `/kwav history [ID or path]` | [kvemo](https://github.com/karsawave/kvemo) | `kvemo-historian` | findings that are open, fixed, or back again, with dates |
 
-Use kwav for periodic audits of the whole project, kvgate before a merge or deploy, GuShot for user-guide screenshots, and kvidi for videos. Install each sibling from its own repo. Details: [tutorial 3](docs/orchestration/gate-and-guide.md).
+Use kwav for periodic audits of the whole project, kvgate before a merge or deploy, GuShot for user-guide screenshots, kvidi for videos, and kvemo to follow findings across audits. Install each sibling from its own repo. Details: [tutorial 3](docs/orchestration/gate-and-guide.md).
 
 ## Documentation
 
@@ -112,7 +114,7 @@ Tutorials in [docs/](docs/README.md):
 
 1. [Your first audit](docs/getting-started/first-audit.md)
 2. [Config, accepted risks, and the next run](docs/config/config-and-accept.md)
-3. [kwav as the parent: gate, guide, and video](docs/orchestration/gate-and-guide.md)
+3. [kwav as the parent: gate, guide, video, and history](docs/orchestration/gate-and-guide.md)
 
 Changes per version: [CHANGELOG.md](CHANGELOG.md).
 
@@ -145,7 +147,7 @@ Optional `.kwav.json` at the project root:
 }
 ```
 
-Every finding has an ID from its checklist item (`SEC-13`, `DB-3`). On the next run kwav compares with the previous report and marks findings `[new]` or `[open]`, and lists what was fixed. `accept` keeps a decided risk out of the count; `reason` is required, and after `until` the finding is reported again.
+Every finding has an ID from its checklist item (`SEC-13`, `DB-3`). On the next run kwav compares with the previous reports and marks findings `[new]` or `[open]`, and lists what was fixed. `accept` keeps a decided risk out of the count; `reason` is required, and after `until` the finding is reported again.
 
 ## Updating
 
