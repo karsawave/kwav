@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## kwav (Karsa Wave Audit) 1.5.0 · 2026-12-28
 - `/kwav history [ID or path]` (alias `riwayat`) hands off to the kvemo skill in the read-only `kvemo-historian` subagent: open findings and their age, fixed, back again, and acceptances about to expire
 - Fixed: after a `diff` report, the next run could mark old findings `[new]`. The baseline is now the last full report plus later diff reports
 - Fixed: secret values are written as `[redacted]` in reports, also in the sample report. `test/check_report.py` fails when one is copied
