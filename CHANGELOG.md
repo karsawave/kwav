@@ -1,5 +1,8 @@
 # Changelog
 
+## kwav (Karsa Wave Audit) 1.6.0 · 2026-12-28
+- `/kwav map [target]` (alias `peta`) hands off to the kvmap skill in the read-only `kvmap-navigator` subagent: what uses a symbol, file, or finding, and which tests reach it
+
 ## kwav (Karsa Wave Audit) 1.5.2 · 2026-12-28
 - Docs: tutorial 3 compares kvemo with the other sibling skills
 

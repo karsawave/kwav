@@ -105,4 +105,4 @@ Every field has an Indonesian alias (`laporan`, `visibilitas`, `bahasa`, `terima
 
 ## Next
 
-[3. kwav as the parent: gate, guide, video, and history](../orchestration/gate-and-guide.md)
+[3. kwav as the parent: gate, guide, video, history, and map](../orchestration/gate-and-guide.md)

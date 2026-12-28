@@ -4,14 +4,14 @@ description: Use when the user types /kwav or asks to audit a project's security
 license: MIT
 allowed-tools: Read Grep Glob Bash(git rev-parse:*) Bash(git diff:*) Bash(git log:*) Bash(git ls-files:*) Bash(git status:*) Bash(composer audit:*) Bash(npm audit:*) Bash(go vet:*) Bash(govulncheck:*)
 metadata:
-  version: "1.5.2"
+  version: "1.6.0"
   author: karsawave
   repository: https://github.com/karsawave/kwav
 ---
 
 # kwav · Karsa Wave Audit
 
-Version 1.5.2. A project audit skill that only produces reports. kwav never changes code.
+Version 1.6.0. A project audit skill that only produces reports. kwav never changes code.
 
 ## Language
 
@@ -34,6 +34,7 @@ Read the arguments after `/kwav`. Normalize Indonesian aliases first, then route
 | `publik` / `privat` | `public` / `private` |
 | `gerbang` | `gate` |
 | `riwayat` | `history` |
+| `peta` | `map` |
 
 | Command | Action |
 |---|---|
@@ -56,11 +57,12 @@ Read the arguments after `/kwav`. Normalize Indonesian aliases first, then route
 | `/kwav gate [target]` | See "Gate delegation" |
 | `/kwav video [request]` | See "Video delegation" |
 | `/kwav history [ID or path]` | See "History delegation" |
+| `/kwav map [target]` | See "Map delegation" |
 | `/kwav all` | See "All mode" |
 
 Modifiers:
-- `diff` works with any audit module. Not valid with `docs generate`, `guide`, `gate`, `video`, or `history`.
-- Everything after `gate` is kvgate's target, everything after `video` is kvidi's request, and everything after `history` is kvemo's search. All are passed through unchanged; do not treat them as unknown arguments.
+- `diff` works with any audit module. Not valid with `docs generate`, `guide`, `gate`, `video`, `history`, or `map`.
+- Everything after `gate` is kvgate's target, everything after `video` is kvidi's request, everything after `history` is kvemo's search, and everything after `map` is kvmap's targets. All are passed through unchanged; do not treat them as unknown arguments.
 - `public`/`private` only apply to `seo` and `all`, and can be combined with `diff` (example: `/kwav seo private diff`).
 
 Unknown argument or invalid modifier: show the "Help" block and stop. Do not guess.
@@ -70,7 +72,7 @@ Unknown argument or invalid modifier: show the "Help" block and stop. Do not gue
 Show exactly this, in the report language (translate the descriptions for Indonesian, keep the commands):
 
 ```
-kwav · Karsa Wave Audit · version 1.5.2
+kwav · Karsa Wave Audit · version 1.6.0
 
 /kwav system          Architecture map, data flow, integrations, single points of failure
 /kwav security        OWASP-based security audit
@@ -89,12 +91,13 @@ kwav · Karsa Wave Audit · version 1.5.2
 /kwav gate [target]   Merge/deploy gate with a verdict via the kvgate skill
 /kwav video [request] Video or app demo from this project via the kvidi skill
 /kwav history [ID]    Open, fixed, and returning findings over time via the kvemo skill
+/kwav map [target]    What uses a symbol, file, or finding, via the kvmap skill
 /kwav all             All relevant modules, starting with system
 
 Add "diff" to audit changed files only. Example: /kwav security diff
 Mark a site public/private for seo: /kwav seo private, /kwav all private,
 or "visibility" in .kwav.json
-Indonesian aliases work too: sistem, performa, kode, privasi, docs buat, gerbang, riwayat.
+Indonesian aliases work too: sistem, performa, kode, privasi, docs buat, gerbang, riwayat, peta.
 ```
 
 ## Diff mode
@@ -198,7 +201,7 @@ Every finding gets `<PREFIX>-<checklist item>` from the module file it comes fro
 
 ## Parent and subagents
 
-kwav is the parent. `guide`, `gate`, `video`, and `history` run in a subagent with its own context, so browser, audit, and render output and old reports never fill the main conversation:
+kwav is the parent. `guide`, `gate`, `video`, `history`, and `map` run in a subagent with its own context, so browser, audit, and render output and old reports never fill the main conversation:
 
 | Command | Skill | Subagent | Returns |
 |---|---|---|---|
@@ -206,8 +209,9 @@ kwav is the parent. `guide`, `gate`, `video`, and `history` run in a subagent wi
 | `/kwav gate` | `kvgate` | `kvgate-auditor` (kvgate install) | Verdict and findings |
 | `/kwav video` | `kvidi` | `kvidi-runner`, `kvidi-editor` (kvidi plugin) | Status, files to review, questions |
 | `/kwav history` | `kvemo` | `kvemo-historian` (kvemo plugin) | Finding history |
+| `/kwav map` | `kvmap` | `kvmap-navigator` (kvmap plugin) | Users and tests of a target |
 
-kwav only hands off and relays. It never copies GuShot, kvgate, kvidi, or kvemo code, never writes their output itself, and does not apply `skip`, `accept`, or the comparison to them. None of these commands is part of `all`.
+kwav only hands off and relays. It never copies GuShot, kvgate, kvidi, kvemo, or kvmap code, never writes their output itself, and does not apply `skip`, `accept`, or the comparison to them. None of these commands is part of `all`.
 
 Names below are short names. A skill or subagent installed as a plugin is listed with the plugin name in front: `kvemo:kvemo`, `kvemo:kvemo-historian`, `gushot:gushot-runner`, `kvidi:kvidi-editor`. Look for both forms and use the one that is listed. It counts as not installed only when neither form is listed.
 
@@ -276,6 +280,20 @@ Install it from https://github.com/karsawave/kvemo then run /kwav history again.
 
 2. Start the `kvemo-historian` subagent with the project folder, the ID or path if given, and the report language. If that agent is not installed, start a general-purpose subagent and tell it to use the `kvemo` skill, change nothing, and return the same summary.
 3. Show its result as is. Do not write a kwav report for it.
+
+## Map delegation
+
+`/kwav map [target]` shows what a change can touch through kvmap (Karsa Wave Map): the code that uses a symbol, file, `path:line`, or finding ID, and the tests that reach it. With no target it lists the most used code. It does not audit.
+
+1. Check that the `kvmap` skill is available. If not, show this (in the report language) and stop:
+
+```
+The kvmap skill is not installed.
+Install it from https://github.com/karsawave/kvmap then run /kwav map again.
+```
+
+2. Start the `kvmap-navigator` subagent with the project folder, the targets if given, and the report language. If that agent is not installed, start a general-purpose subagent and tell it to use the `kvmap` skill, change nothing, and return the same summary.
+3. Show its result as is. If it asks which of several symbols is meant, ask the user and send the answer back. Do not write a kwav report for it, and do not change a finding's severity because of it.
 
 ## Fixed rules
 

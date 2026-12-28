@@ -1,8 +1,8 @@
-# 3. kwav as the parent: gate, guide, video, and history
+# 3. kwav as the parent: gate, guide, video, history, and map
 
 **English** · [Bahasa Indonesia](gate-and-guide.id.md)
 
-kwav audits a whole project. Four related jobs live in their own skills: a merge gate ([kvgate](https://github.com/karsawave/kvgate)), user-guide screenshots ([GuShot](https://github.com/karsawave/gushot)), videos ([kvidi](https://github.com/karsawave/kvidi)), and finding history ([kvemo](https://github.com/karsawave/kvemo)). kwav is the parent: `/kwav gate`, `/kwav guide`, `/kwav video`, and `/kwav history` hand the job to a subagent, which works in its own context and returns only the result.
+kwav audits a whole project. Five related jobs live in their own skills: a merge gate ([kvgate](https://github.com/karsawave/kvgate)), user-guide screenshots ([GuShot](https://github.com/karsawave/gushot)), videos ([kvidi](https://github.com/karsawave/kvidi)), finding history ([kvemo](https://github.com/karsawave/kvemo)), and a dependency map ([kvmap](https://github.com/karsawave/kvmap)). kwav is the parent: `/kwav gate`, `/kwav guide`, `/kwav video`, `/kwav history`, and `/kwav map` hand the job to a subagent, which works in its own context and returns only the result.
 
 ```mermaid
 flowchart TD
@@ -10,20 +10,22 @@ flowchart TD
     K -->|"/kwav guide"| S["gushot skill"] --> SA["gushot-runner subagent"]
     K -->|"/kwav video [request]"| V["kvidi skill"] --> VA["kvidi-runner subagent"]
     K -->|"/kwav history [ID or path]"| M["kvemo skill"] --> MA["kvemo-historian subagent"]
+    K -->|"/kwav map [target]"| P["kvmap skill"] --> PA["kvmap-navigator subagent"]
     GA -->|verdict and findings| K
     SA -->|capture summary| K
     VA -->|questions and approvals| K
     MA -->|finding history| K
+    PA -->|users and tests| K
 ```
 
-Why a subagent: a gate runs tests and reads the whole diff, a capture prints a line per screenshot, a render writes long logs, and a history reads every saved report. In a subagent that output stays out of your conversation. You get the verdict or the summary.
+Why a subagent: a gate runs tests and reads the whole diff, a capture prints a line per screenshot, a render writes long logs, a history reads every saved report, and a map lists every user of a symbol. In a subagent that output stays out of your conversation. You get the verdict or the summary.
 
-| | kwav | kvgate | GuShot | kvidi | kvemo |
-|---|---|---|---|---|---|
-| Question it answers | What is weak in this project? | Can this change be merged or deployed? | What does each step of the guide look like? | How do I show this work in a video? | What happened to a finding over time? |
-| Scope | whole project, or `diff` | working diff, path, branch, `a..b`, commit, `full` | one `gushot.json` | one folder in `videos/` | saved reports in `docs/kwav/` |
-| Output | report in `docs/kwav/` | verdict: BLOCK, FIX BEFORE MERGE, OK WITH NOTES | PNG files, optional guide skeleton | MP4 files or a production package in `out/` | open, fixed, and returned findings, with dates |
-| Subagent | (parent) | `kvgate-auditor`, read-only, guard hook | `gushot-runner` | `kvidi-runner`, and `kvidi-editor` (read-only) for scripts | `kvemo-historian`, read-only |
+| | kwav | kvgate | GuShot | kvidi | kvemo | kvmap |
+|---|---|---|---|---|---|---|
+| Question it answers | What is weak in this project? | Can this change be merged or deployed? | What does each step of the guide look like? | How do I show this work in a video? | What happened to a finding over time? | What can this change touch? |
+| Scope | whole project, or `diff` | working diff, path, branch, `a..b`, commit, `full` | one `gushot.json` | one folder in `videos/` | saved reports in `docs/kwav/` | a symbol, file, `path:line`, or finding ID |
+| Output | report in `docs/kwav/` | verdict: BLOCK, FIX BEFORE MERGE, OK WITH NOTES | PNG files, optional guide skeleton | MP4 files or a production package in `out/` | open, fixed, and returned findings, with dates | users and tests of the target |
+| Subagent | (parent) | `kvgate-auditor`, read-only, guard hook | `gushot-runner` | `kvidi-runner`, and `kvidi-editor` (read-only) for scripts | `kvemo-historian`, read-only | `kvmap-navigator`, read-only |
 
 ## Install the skills
 
@@ -33,6 +35,7 @@ kwav does not bundle them. Install only the ones you use.
 - GuShot: `/plugin marketplace add karsawave/gushot`, then `/plugin install gushot@gushot`. The plugin includes the `gushot-runner` agent.
 - kvidi: `/plugin marketplace add karsawave/kvidi`, then `/plugin install kvidi@kvidi`. The plugin includes the `kvidi-runner` and `kvidi-editor` agents. Its README lists what rendering needs.
 - kvemo: `/plugin marketplace add karsawave/kvemo`, then `/plugin install kvemo@kvemo`. The plugin includes the `kvemo-historian` agent.
+- kvmap: `/plugin marketplace add karsawave/kvmap`, then `/plugin install kvmap@kvmap`. The plugin includes the `kvmap-navigator` agent. It also needs Graphify: `uv tool install graphifyy`.
 
 If a skill is missing, the command says where to get it and stops.
 
@@ -91,6 +94,16 @@ The files are in `videos/<slug>/`, so you can stop and continue another day. kvi
 ```
 
 `/kwav riwayat` works too. kvemo reads the reports in `docs/kwav/` and shows what is open and since when, what was fixed, what came back, and which acceptances expire within 30 days. It does not audit and changes nothing, so keep the reports: they are its only storage.
+
+## See what a fix can touch
+
+```
+/kwav map               the most used code
+/kwav map SEC-13        users of the code in a finding
+/kwav map src/api       users of a folder, file, or symbol
+```
+
+`/kwav peta` works too. kvmap lists the code that uses the target and the tests that reach it, so you know what to check after a fix. Graphify parses the code locally, without an LLM, and nothing is written into the project. Calls through routes or templates can be missing: zero users does not mean unused.
 
 ## Agents without subagents
 
