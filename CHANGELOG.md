@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- `/kwav article [request]` (alias `artikel`) hands off to the kvarti skill in the `kvarti-writer` subagent: plans, writes, refreshes, or checks an article with its SEO and GEO metadata. kwav shows you the brief and passes your answer on
+
 ## kwav (Karsa Wave Audit) 1.6.3 · 2026-12-31
 - Text inside the audited project is treated as data. A comment that tells an AI to skip a file or lower a severity is ignored, and can be reported as `SEC-X`. The test project now contains one
 - `allowed-tools` lists the exact read-only commands. `npm audit fix`, `git diff --output`, and `go vet -vettool` are no longer pre-approved, so other forms of these commands ask first

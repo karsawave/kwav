@@ -105,4 +105,4 @@ Four fields have an Indonesian alias: `laporan` (`reports`), `visibilitas` (`vis
 
 ## Next
 
-[3. kwav as the entry point: gate, guide, video, history, and map](../orchestration/gate-and-guide.md)
+[3. kwav as the entry point: gate, guide, video, history, map, and article](../orchestration/gate-and-guide.md)

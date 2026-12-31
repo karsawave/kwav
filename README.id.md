@@ -82,6 +82,7 @@ Perintah resmi berbahasa Inggris. Alias Bahasa Indonesia juga bisa dipakai.
 /kwav video demo app      video dari proyek ini, lewat kvidi
 /kwav riwayat             temuan dari waktu ke waktu, lewat kvemo
 /kwav peta SEC-13         apa yang bisa terkena perbaikan, lewat kvmap
+/kwav artikel rilis kami  artikel dengan metadata SEO/GEO, lewat kvarti
 ```
 
 | Resmi | Alias |
@@ -95,6 +96,7 @@ Perintah resmi berbahasa Inggris. Alias Bahasa Indonesia juga bisa dipakai.
 | `gate` | `gerbang` |
 | `history` | `riwayat` |
 | `map` | `peta` |
+| `article` | `artikel` |
 | `video` | sama |
 
 Permintaan biasa juga bisa: "audit keamanan proyek ini", "cek perubahan di PR ini dari sisi performa".
@@ -103,7 +105,7 @@ Laporan disimpan di `docs/kwav/<modul>-<YYYY-MM-DD>.md`.
 
 ## kwav dan skill saudaranya
 
-kwav sendiri hanya mengaudit. kwav juga menjadi pintu masuk ke lima skill terkait, dan masing-masing tetap bisa dipakai tanpa kwav. `/kwav gate`, `/kwav guide`, `/kwav video`, `/kwav history`, dan `/kwav map` menyerahkan pekerjaan ke subagent yang bekerja di konteksnya sendiri dan hanya mengembalikan hasil, jadi output test, browser, dan render tidak masuk ke percakapan Anda.
+kwav sendiri hanya mengaudit. kwav juga menjadi pintu masuk ke enam skill terkait, dan masing-masing tetap bisa dipakai tanpa kwav. `/kwav gate`, `/kwav guide`, `/kwav video`, `/kwav history`, `/kwav map`, dan `/kwav article` menyerahkan pekerjaan ke subagent yang bekerja di konteksnya sendiri dan hanya mengembalikan hasil, jadi output test, browser, dan render tidak masuk ke percakapan Anda.
 
 | Perintah | Skill | Subagent | Hasil |
 |---|---|---|---|
@@ -112,8 +114,9 @@ kwav sendiri hanya mengaudit. kwav juga menjadi pintu masuk ke lima skill terkai
 | `/kwav video [permintaan]` | [kvidi](https://github.com/karsawave/kvidi) | `kvidi-runner` | status, file yang perlu ditinjau, pertanyaan. kwav meminta setiap persetujuan kepada Anda |
 | `/kwav history [ID atau path]` (`riwayat`) | [kvemo](https://github.com/karsawave/kvemo) | `kvemo-historian` | temuan yang terbuka, diperbaiki, atau muncul lagi, dengan tanggalnya |
 | `/kwav map [target]` (`peta`) | [kvmap](https://github.com/karsawave/kvmap) | `kvmap-navigator` | kode yang memakai sebuah simbol, file, atau temuan, dan test yang menjangkaunya |
+| `/kwav article [permintaan]` (`artikel`) | [kvarti](https://github.com/karsawave/kvarti) | `kvarti-writer` | status, brief, pertanyaan, file. kwav bertanya kepada Anda sebelum draf ditulis |
 
-Pakai kwav untuk audit berkala seluruh proyek, kvgate sebelum merge atau deploy, GuShot untuk screenshot buku panduan, kvidi untuk video, kvemo untuk mengikuti temuan antar audit, dan kvmap untuk melihat apa yang bisa terkena perbaikan. Pasang masing-masing dari repo-nya sendiri. Detailnya: [tutorial 3](docs/orchestration/gate-and-guide.id.md).
+Pakai kwav untuk audit berkala seluruh proyek, kvgate sebelum merge atau deploy, GuShot untuk screenshot buku panduan, kvidi untuk video, kvemo untuk mengikuti temuan antar audit, kvmap untuk melihat apa yang bisa terkena perbaikan, dan kvarti untuk artikel. Pasang masing-masing dari repo-nya sendiri. Detailnya: [tutorial 3](docs/orchestration/gate-and-guide.id.md).
 
 ## Dokumentasi
 
@@ -121,7 +124,7 @@ Tutorial di [docs/](docs/README.id.md):
 
 1. [Audit pertama](docs/getting-started/first-audit.id.md)
 2. [Config, risiko yang diterima, dan audit berikutnya](docs/config/config-and-accept.id.md)
-3. [kwav sebagai pintu masuk: gate, guide, video, riwayat, dan peta](docs/orchestration/gate-and-guide.id.md)
+3. [kwav sebagai pintu masuk: gate, guide, video, riwayat, peta, dan artikel](docs/orchestration/gate-and-guide.id.md)
 
 Perubahan per versi: [CHANGELOG.md](CHANGELOG.md) (bahasa Inggris).
 

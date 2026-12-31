@@ -88,9 +88,10 @@ Download `kwav.skill` from [Releases](https://github.com/karsawave/kwav/releases
 /kwav video app demo      video from this project, via kvidi
 /kwav history             findings over time, via kvemo
 /kwav map SEC-13          what a fix can touch, via kvmap
+/kwav article our launch  article with SEO/GEO metadata, via kvarti
 ```
 
-Modules: `system`, `security`, `performance`, `code`, `test`, `db`, `ui`, `seo`, `infra`, `sdlc`, `privacy`, `docs`, plus `guide`, `gate`, `video`, `history`, `map`, and `all`.
+Modules: `system`, `security`, `performance`, `code`, `test`, `db`, `ui`, `seo`, `infra`, `sdlc`, `privacy`, `docs`, plus `guide`, `gate`, `video`, `history`, `map`, `article`, and `all`.
 
 Plain requests work too: "audit the security of this project", "check this PR's changes for performance problems".
 
@@ -98,7 +99,7 @@ Reports are written in your language (English or Indonesian) and saved to `docs/
 
 ## kwav and its sibling skills
 
-kwav itself only audits. It is also the entry point to five related skills, and each of them works without kwav too. `/kwav gate`, `/kwav guide`, `/kwav video`, `/kwav history`, and `/kwav map` hand the job to a subagent that works in its own context and returns only the result, so test runs, browser output, and render logs stay out of your conversation.
+kwav itself only audits. It is also the entry point to six related skills, and each of them works without kwav too. `/kwav gate`, `/kwav guide`, `/kwav video`, `/kwav history`, `/kwav map`, and `/kwav article` hand the job to a subagent that works in its own context and returns only the result, so test runs, browser output, and render logs stay out of your conversation.
 
 | Command | Skill | Subagent | Returns |
 |---|---|---|---|
@@ -107,8 +108,9 @@ kwav itself only audits. It is also the entry point to five related skills, and 
 | `/kwav video [request]` | [kvidi](https://github.com/karsawave/kvidi) | `kvidi-runner` | status, files to review, questions. kwav asks you for each approval |
 | `/kwav history [ID or path]` | [kvemo](https://github.com/karsawave/kvemo) | `kvemo-historian` | findings that are open, fixed, or back again, with dates |
 | `/kwav map [target]` | [kvmap](https://github.com/karsawave/kvmap) | `kvmap-navigator` | code that uses a symbol, file, or finding, and the tests that reach it |
+| `/kwav article [request]` | [kvarti](https://github.com/karsawave/kvarti) | `kvarti-writer` | status, brief, questions, files. kwav asks you before the draft is written |
 
-Use kwav for periodic audits of the whole project, kvgate before a merge or deploy, GuShot for user-guide screenshots, kvidi for videos, kvemo to follow findings across audits, and kvmap to see what a fix can touch. Install each sibling from its own repo. Details: [tutorial 3](docs/orchestration/gate-and-guide.md).
+Use kwav for periodic audits of the whole project, kvgate before a merge or deploy, GuShot for user-guide screenshots, kvidi for videos, kvemo to follow findings across audits, kvmap to see what a fix can touch, and kvarti for articles. Install each sibling from its own repo. Details: [tutorial 3](docs/orchestration/gate-and-guide.md).
 
 ## Documentation
 
@@ -116,7 +118,7 @@ Tutorials in [docs/](docs/README.md):
 
 1. [Your first audit](docs/getting-started/first-audit.md)
 2. [Config, accepted risks, and the next run](docs/config/config-and-accept.md)
-3. [kwav as the entry point: gate, guide, video, history, and map](docs/orchestration/gate-and-guide.md)
+3. [kwav as the entry point: gate, guide, video, history, map, and article](docs/orchestration/gate-and-guide.md)
 
 Changes per version: [CHANGELOG.md](CHANGELOG.md).
 
