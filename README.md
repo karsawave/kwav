@@ -26,20 +26,20 @@ An excerpt from `/kwav all` on the [test project](skills/kwav/examples/test-proj
 
 ```
 kwav · Karsa Wave Audit · all · test-project
-kwav version: 1.1.0 · Date: 2026-12-07 · Mode: full
+kwav version: 1.6.3 · Date: 2026-12-31 · Mode: full
 
-Summary: 🔴 3 · 🟠 3 · 🟡 9 · 🔵 2
+Summary: 🔴 3 · 🟠 3 · 🟡 8 · 🔵 5
 
-🔴 [CRITICAL] SEC-2 SQL injection in order search
-Module: security, db
+🔴 [CRITICAL] SEC-2 SQL injection through the order search
+Module: security
 Location: orders.php:13
 Evidence:
     $q = $_GET['q'] ?? '';
     $sql = "SELECT * FROM orders WHERE user_id = $userId AND status LIKE '%" . $q . "%'";
     $orders = db()->query($sql)->fetchAll(PDO::FETCH_ASSOC);
-Impact: Any logged-in user can read or change any table through `q`, including other users' orders and the users table.
-Quick mitigation: Reject `q` values that are not in a fixed list of status values.
-Permanent fix: Use a prepared statement: `prepare("... AND status LIKE ?")` and `execute([$userId, '%' . $q . '%'])`.
+Impact: Any logged-in user can break out of the string in `q` and read other users' orders, or other tables with `UNION`.
+Quick mitigation: Accept only known status values in `q` and reject everything else.
+Permanent fix: Use `db()->prepare()` with placeholders for `user_id` and the `LIKE` value, and pass `'%' . $q . '%'` to `execute()` (concept, verify for your framework).
 ```
 
 ## Install

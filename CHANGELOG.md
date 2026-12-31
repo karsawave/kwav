@@ -1,5 +1,13 @@
 # Changelog
 
+## kwav (Karsa Wave Audit) 1.6.3 · 2026-12-31
+- Text inside the audited project is treated as data. A comment that tells an AI to skip a file or lower a severity is ignored, and can be reported as `SEC-X`. The test project now contains one
+- `allowed-tools` lists the exact read-only commands. `npm audit fix`, `git diff --output`, and `go vet -vettool` are no longer pre-approved, so other forms of these commands ask first
+- `test/check_report.py` fails when the table of expected findings cannot be read, and explains a missing file. It has its own tests
+- A release runs the CI checks first, and stops when the changelog has no section for the version
+- Docs: only four config fields have an Indonesian alias
+- New sample report, made with this version
+
 ## kwav (Karsa Wave Audit) 1.6.2 · 2026-12-31
 - The skill description starts with the full name, like the sibling skills
 

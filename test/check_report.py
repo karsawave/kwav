@@ -1,6 +1,7 @@
 """Check a kwav report against the required findings in EXPECTED.md.
 
 Usage: python test/check_report.py <report.md> [EXPECTED.md]
+Tests: python test/test_check_report.py
 
 A required finding passes when the report has a finding whose title lists
 the same ID, with the same severity, at the same file, and a line within
@@ -12,23 +13,32 @@ import sys
 from pathlib import Path
 
 SEVERITY = {"🔴": "critical", "🟠": "high", "🟡": "medium", "🔵": "low"}
+TABLE_HEADER_LINES = 2  # column names and the |---| line
 DEFAULT_EXPECTED = Path(__file__).resolve().parent.parent / "skills/kwav/examples/test-project/EXPECTED.md"
 
 
+def read_file(name, kind):
+    path = Path(name)
+    if not path.is_file():
+        sys.exit(f"{kind} not found: {path}")
+    return path.read_text(encoding="utf-8")
+
+
 def parse_expected(text):
-    """Rows of the first table under '## Required findings'."""
-    section = text.split("## Required findings", 1)[1].split("\n## ", 1)[0]
+    """Rows of the table under '## Required findings'. Exits when a row cannot be read, so no check is skipped."""
+    section = text.partition("## Required findings")[2].split("\n## ", 1)[0]
+    table = [line.strip() for line in section.splitlines() if line.strip().startswith("|")]
     rows = []
-    for line in section.splitlines():
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if len(cells) < 6 or not re.fullmatch(r"\d+", cells[0]):
-            continue
-        m = re.search(r"`([^`:]+):(\d+)(?:-(\d+))?`", cells[3])
-        sev = next((v for k, v in SEVERITY.items() if k in cells[5]), None)
-        if not m or not sev:
-            sys.exit(f"Invalid row in EXPECTED.md (needs `file:line` and a severity emoji): {line.strip()}")
+    for line in table[TABLE_HEADER_LINES:]:
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        m = re.search(r"`([^`:]+):(\d+)(?:-(\d+))?`", cells[3]) if len(cells) >= 6 else None
+        sev = next((v for k, v in SEVERITY.items() if k in cells[5]), None) if m else None
+        if not sev:
+            sys.exit(f"Invalid row in EXPECTED.md (needs 6 columns, `file:line`, and a severity emoji): {line}")
         start, end = int(m.group(2)), int(m.group(3) or m.group(2))
         rows.append({"id": cells[1], "file": m.group(1), "lines": (start - 1, end + 1), "severity": sev})
+    if not rows:
+        sys.exit("EXPECTED.md has no rows under '## Required findings', so there is nothing to check.")
     return rows
 
 
@@ -61,8 +71,8 @@ def main():
     if len(sys.argv) < 2:
         print(__doc__)
         return 2
-    report = Path(sys.argv[1]).read_text(encoding="utf-8")
-    expected = Path(sys.argv[2] if len(sys.argv) > 2 else DEFAULT_EXPECTED).read_text(encoding="utf-8")
+    report = read_file(sys.argv[1], "Report")
+    expected = read_file(sys.argv[2] if len(sys.argv) > 2 else DEFAULT_EXPECTED, "Expected findings")
     findings = parse_report(report)
     failed = 0
     for row in parse_expected(expected):
