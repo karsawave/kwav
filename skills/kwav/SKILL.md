@@ -4,14 +4,14 @@ description: kwav (Karsa Wave Audit). Use when the user types /kwav or asks to a
 license: MIT
 allowed-tools: Read Grep Glob Bash(git rev-parse:*) Bash(git ls-files:*) Bash(git status:*) Bash(git diff --name-only) Bash(git diff --name-only --cached) Bash(git diff --name-only main...HEAD) Bash(git diff --name-only master...HEAD) Bash(git log --merges) Bash(composer audit) Bash(npm audit) Bash(npm audit --omit=dev) Bash(go vet ./...) Bash(govulncheck ./...)
 metadata:
-  version: "1.6.3"
+  version: "1.7.0"
   author: karsawave
   repository: https://github.com/karsawave/kwav
 ---
 
 # kwav · Karsa Wave Audit
 
-Version 1.6.3. A project audit skill that only produces reports. kwav never changes code.
+Version 1.7.0. A project audit skill that only produces reports. kwav never changes code.
 
 ## Language
 
@@ -74,7 +74,7 @@ Unknown argument or invalid modifier: show the "Help" block and stop. Do not gue
 Show exactly this, in the report language (translate the descriptions for Indonesian, keep the commands):
 
 ```
-kwav · Karsa Wave Audit · version 1.6.3
+kwav · Karsa Wave Audit · version 1.7.0
 
 /kwav system          Architecture map, data flow, integrations, single points of failure
 /kwav security        OWASP-based security audit
