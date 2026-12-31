@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## kwav (Karsa Wave Audit) 1.6.2 · 2026-12-31
 - The skill description starts with the full name, like the sibling skills
 
 ## kwav (Karsa Wave Audit) 1.6.1 · 2026-12-31
