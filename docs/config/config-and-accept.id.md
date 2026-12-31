@@ -106,4 +106,4 @@ Contoh lengkap: [kwav.json.example](../../skills/kwav/templates/kwav.json.exampl
 
 ## Berikutnya
 
-[3. kwav sebagai pintu masuk: gate, guide, video, riwayat, dan peta](../orchestration/gate-and-guide.id.md)
+[3. kwav sebagai pintu masuk: gate, guide, video, riwayat, peta, dan artikel](../orchestration/gate-and-guide.id.md)
