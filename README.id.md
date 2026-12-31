@@ -25,13 +25,13 @@ kwav (Karsa Wave Audit) adalah Agent Skill yang mengaudit proyek software dan me
 Potongan hasil `/kwav all` di [proyek uji](skills/kwav/examples/test-project/) (laporan lengkap berbahasa Inggris: [sample-report.md](skills/kwav/examples/test-project/sample-report.md)). Kalau Anda menulis dalam Bahasa Indonesia, laporannya ditulis dalam Bahasa Indonesia dengan label Lokasi, Bukti, Dampak, Mitigasi cepat, dan Solusi permanen.
 
 ```
-🔴 [CRITICAL] SEC-2 SQL injection in order search
-Module: security, db
+🔴 [CRITICAL] SEC-2 SQL injection through the order search
+Module: security
 Location: orders.php:13
 Evidence:
     $sql = "SELECT * FROM orders WHERE user_id = $userId AND status LIKE '%" . $q . "%'";
-Impact: Any logged-in user can read or change any table through `q`, including other users' orders and the users table.
-Permanent fix: Use a prepared statement: `prepare("... AND status LIKE ?")` and `execute([$userId, '%' . $q . '%'])`.
+Impact: Any logged-in user can break out of the string in `q` and read other users' orders, or other tables with `UNION`.
+Permanent fix: Use `db()->prepare()` with placeholders for `user_id` and the `LIKE` value, and pass `'%' . $q . '%'` to `execute()` (concept, verify for your framework).
 ```
 
 ## Pasang
@@ -138,7 +138,7 @@ kwav membaca kode dan file konfigurasi. kwav tidak memindai server yang sedang b
 
 ## Konfigurasi
 
-`.kwav.json` opsional di root proyek. Setiap field punya alias Bahasa Indonesia (`laporan`, `visibilitas`, `bahasa`, `terima`).
+`.kwav.json` opsional di root proyek. Empat field punya alias Bahasa Indonesia: `laporan` (`reports`), `visibilitas` (`visibility`), `bahasa` (`language`), dan `terima` (`accept`).
 
 ```json
 {

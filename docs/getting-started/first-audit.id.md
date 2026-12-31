@@ -80,7 +80,7 @@ python ../kwav/test/check_report.py docs/kwav/all-<tanggal>.md
 OK    SEC-2   orders.php
 OK    SEC-13  invoice.php
 ...
-17 findings in report, 0 required finding(s) failed
+19 findings in report, 0 required finding(s) failed
 ```
 
 Exit code 0 artinya semua temuan wajib ada. Baris `FAIL` menyebut ID yang hilang atau tingkat yang salah. Temuan tambahan boleh, asal memang nyata: "Valid extra findings" di `EXPECTED.md` berisi temuan tambahan yang sudah diketahui.

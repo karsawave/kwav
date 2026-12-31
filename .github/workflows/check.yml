@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read
@@ -16,10 +17,14 @@ jobs:
 
       - name: Banned typography (em dash, en dash, ellipsis, curly quotes)
         run: |
-          if grep -rnP '[\x{2014}\x{2013}\x{2026}\x{201C}\x{201D}\x{2018}\x{2019}]' skills .claude-plugin docs README.md README.id.md CHANGELOG.md; then
+          # Every tracked text file. git grep exits 1 when nothing matches, and higher on an error.
+          status=0
+          git grep -nIP '[\x{2014}\x{2013}\x{2026}\x{201C}\x{201D}\x{2018}\x{2019}]' || status=$?
+          if [ "$status" -eq 0 ]; then
             echo "Banned characters found. See the anti AI slop rules in skills/kwav/SKILL.md."
             exit 1
           fi
+          test "$status" -eq 1
 
       - name: SKILL.md under 500 lines
         run: |
@@ -45,6 +50,9 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+
+      - name: Tests of the report checker
+        run: python test/test_check_report.py
 
       - name: Sample report has every required finding
         run: python test/check_report.py skills/kwav/examples/test-project/sample-report.md

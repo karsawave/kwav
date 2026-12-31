@@ -8,7 +8,13 @@ permissions:
   contents: write
 
 jobs:
+  check:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/check.yml
+
   release:
+    needs: check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -29,6 +35,7 @@ jobs:
         run: |
           tag="${GITHUB_REF_NAME#v}"
           awk -v v="$tag" '/^## /{p = 0; for (i = 2; i <= NF; i++) if ($i == v) p = 1; next} p' CHANGELOG.md > notes.md
+          test -s notes.md || { echo "No CHANGELOG section for $tag"; exit 1; }
           cat notes.md
 
       - name: Publish release

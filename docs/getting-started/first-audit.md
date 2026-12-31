@@ -80,7 +80,7 @@ python ../kwav/test/check_report.py docs/kwav/all-<date>.md
 OK    SEC-2   orders.php
 OK    SEC-13  invoice.php
 ...
-17 findings in report, 0 required finding(s) failed
+19 findings in report, 0 required finding(s) failed
 ```
 
 Exit code 0 means every required finding is there. A `FAIL` line names the missing ID or the wrong severity. Extra findings are fine if they are real: "Valid extra findings" in `EXPECTED.md` lists the known ones.

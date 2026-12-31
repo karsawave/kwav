@@ -101,7 +101,7 @@ One module also compares with `all` reports that ran it, so `/kwav security diff
 | `ignore` | folders kwav does not read |
 | `reports` | where reports are saved |
 
-Every field has an Indonesian alias (`laporan`, `visibilitas`, `bahasa`, `terima`). A full example: [kwav.json.example](../../skills/kwav/templates/kwav.json.example).
+Four fields have an Indonesian alias: `laporan` (`reports`), `visibilitas` (`visibility`), `bahasa` (`language`), and `terima` (`accept`). A full example: [kwav.json.example](../../skills/kwav/templates/kwav.json.example).
 
 ## Next
 
