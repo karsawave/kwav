@@ -98,7 +98,7 @@ Reports are written in your language (English or Indonesian) and saved to `docs/
 
 ## kwav and its sibling skills
 
-kwav is the parent for five related skills. `/kwav gate`, `/kwav guide`, `/kwav video`, `/kwav history`, and `/kwav map` hand the job to a subagent that works in its own context and returns only the result, so test runs, browser output, and render logs stay out of your conversation.
+kwav itself only audits. It is also the entry point to five related skills, and each of them works without kwav too. `/kwav gate`, `/kwav guide`, `/kwav video`, `/kwav history`, and `/kwav map` hand the job to a subagent that works in its own context and returns only the result, so test runs, browser output, and render logs stay out of your conversation.
 
 | Command | Skill | Subagent | Returns |
 |---|---|---|---|
@@ -116,7 +116,7 @@ Tutorials in [docs/](docs/README.md):
 
 1. [Your first audit](docs/getting-started/first-audit.md)
 2. [Config, accepted risks, and the next run](docs/config/config-and-accept.md)
-3. [kwav as the parent: gate, guide, video, history, and map](docs/orchestration/gate-and-guide.md)
+3. [kwav as the entry point: gate, guide, video, history, and map](docs/orchestration/gate-and-guide.md)
 
 Changes per version: [CHANGELOG.md](CHANGELOG.md).
 

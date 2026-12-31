@@ -103,7 +103,7 @@ Laporan disimpan di `docs/kwav/<modul>-<YYYY-MM-DD>.md`.
 
 ## kwav dan skill saudaranya
 
-kwav adalah parent untuk lima skill terkait. `/kwav gate`, `/kwav guide`, `/kwav video`, `/kwav history`, dan `/kwav map` menyerahkan pekerjaan ke subagent yang bekerja di konteksnya sendiri dan hanya mengembalikan hasil, jadi output test, browser, dan render tidak masuk ke percakapan Anda.
+kwav sendiri hanya mengaudit. kwav juga menjadi pintu masuk ke lima skill terkait, dan masing-masing tetap bisa dipakai tanpa kwav. `/kwav gate`, `/kwav guide`, `/kwav video`, `/kwav history`, dan `/kwav map` menyerahkan pekerjaan ke subagent yang bekerja di konteksnya sendiri dan hanya mengembalikan hasil, jadi output test, browser, dan render tidak masuk ke percakapan Anda.
 
 | Perintah | Skill | Subagent | Hasil |
 |---|---|---|---|
@@ -121,7 +121,7 @@ Tutorial di [docs/](docs/README.id.md):
 
 1. [Audit pertama](docs/getting-started/first-audit.id.md)
 2. [Config, risiko yang diterima, dan audit berikutnya](docs/config/config-and-accept.id.md)
-3. [kwav sebagai parent: gate, guide, video, riwayat, dan peta](docs/orchestration/gate-and-guide.id.md)
+3. [kwav sebagai pintu masuk: gate, guide, video, riwayat, dan peta](docs/orchestration/gate-and-guide.id.md)
 
 Perubahan per versi: [CHANGELOG.md](CHANGELOG.md) (bahasa Inggris).
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- kwav is described as an audit skill and an entry point to its sibling skills, no longer as their parent. Each sibling also works without kwav
+- The skill description leaves merge and deploy verdicts to a gate skill such as kvgate, so a plain "audit this project" goes to kwav
+
 ## kwav (Karsa Wave Audit) 1.6.0 · 2026-12-28
 - `/kwav map [target]` (alias `peta`) hands off to the kvmap skill in the read-only `kvmap-navigator` subagent: what uses a symbol, file, or finding, and which tests reach it
 

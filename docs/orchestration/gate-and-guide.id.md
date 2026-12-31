@@ -1,12 +1,12 @@
-# 3. kwav sebagai parent: gate, guide, video, riwayat, dan peta
+# 3. kwav sebagai pintu masuk: gate, guide, video, riwayat, dan peta
 
 [English](gate-and-guide.md) · **Bahasa Indonesia**
 
-kwav mengaudit seluruh proyek. Lima pekerjaan yang berkaitan punya skill sendiri: gerbang merge ([kvgate](https://github.com/karsawave/kvgate)), screenshot buku panduan ([GuShot](https://github.com/karsawave/gushot)), video ([kvidi](https://github.com/karsawave/kvidi)), riwayat temuan ([kvemo](https://github.com/karsawave/kvemo)), dan peta ketergantungan kode ([kvmap](https://github.com/karsawave/kvmap)). kwav adalah parent: `/kwav gate`, `/kwav guide`, `/kwav video`, `/kwav history`, dan `/kwav map` menyerahkan pekerjaannya ke subagent, yang bekerja di konteksnya sendiri dan hanya mengembalikan hasil.
+kwav mengaudit seluruh proyek. Lima pekerjaan yang berkaitan punya skill sendiri: gerbang merge ([kvgate](https://github.com/karsawave/kvgate)), screenshot buku panduan ([GuShot](https://github.com/karsawave/gushot)), video ([kvidi](https://github.com/karsawave/kvidi)), riwayat temuan ([kvemo](https://github.com/karsawave/kvemo)), dan peta ketergantungan kode ([kvmap](https://github.com/karsawave/kvmap)). kwav adalah pintu masuknya: `/kwav gate`, `/kwav guide`, `/kwav video`, `/kwav history`, dan `/kwav map` menyerahkan pekerjaannya ke subagent, yang bekerja di konteksnya sendiri dan hanya mengembalikan hasil.
 
 ```mermaid
 flowchart TD
-    K["kwav (parent)"] -->|"/kwav gate [target]"| G["skill kvgate"] --> GA["subagent kvgate-auditor"]
+    K["kwav (pintu masuk)"] -->|"/kwav gate [target]"| G["skill kvgate"] --> GA["subagent kvgate-auditor"]
     K -->|"/kwav guide"| S["skill gushot"] --> SA["subagent gushot-runner"]
     K -->|"/kwav video [permintaan]"| V["skill kvidi"] --> VA["subagent kvidi-runner"]
     K -->|"/kwav history [ID atau path]"| M["skill kvemo"] --> MA["subagent kvemo-historian"]
@@ -25,7 +25,7 @@ Kenapa subagent: gate menjalankan test dan membaca seluruh diff, capture menceta
 | Pertanyaan yang dijawab | Apa yang lemah di proyek ini? | Boleh di-merge atau di-deploy? | Seperti apa tampilan tiap langkah panduan? | Bagaimana menunjukkan pekerjaan ini lewat video? | Apa yang terjadi pada sebuah temuan dari waktu ke waktu? | Apa yang bisa terkena perubahan ini? |
 | Cakupan | seluruh proyek, atau `diff` | diff kerja, path, branch, `a..b`, commit, `full` | satu `gushot.json` | satu folder di `videos/` | laporan tersimpan di `docs/kwav/` | simbol, file, `path:line`, atau ID temuan |
 | Hasil | laporan di `docs/kwav/` | verdict: BLOCK, FIX BEFORE MERGE, OK WITH NOTES | file PNG, kerangka panduan (opsional) | file MP4 atau paket produksi di `out/` | temuan yang terbuka, diperbaiki, dan muncul lagi, dengan tanggalnya | pemakai dan test dari target |
-| Subagent | (parent) | `kvgate-auditor`, read-only, guard hook | `gushot-runner` | `kvidi-runner`, dan `kvidi-editor` (hanya membaca) untuk naskah | `kvemo-historian`, read-only | `kvmap-navigator`, read-only |
+| Subagent | (pintu masuk) | `kvgate-auditor`, read-only, guard hook | `gushot-runner` | `kvidi-runner`, dan `kvidi-editor` (hanya membaca) untuk naskah | `kvemo-historian`, read-only | `kvmap-navigator`, read-only |
 
 ## Pasang skill-nya
 
