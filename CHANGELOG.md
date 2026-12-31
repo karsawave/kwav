@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- The skill description starts with the full name, like the sibling skills
+
 ## kwav (Karsa Wave Audit) 1.6.1 · 2026-12-31
 - kwav is described as an audit skill and an entry point to its sibling skills, no longer as their parent. Each sibling also works without kwav
 - The skill description leaves merge and deploy verdicts to a gate skill such as kvgate, so a plain "audit this project" goes to kwav

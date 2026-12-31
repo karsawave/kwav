@@ -1,6 +1,6 @@
 ---
 name: kwav
-description: Use when the user types /kwav or asks to audit a project's security, performance, code quality, tests, database, UI, SEO, infra, SDLC, privacy, or docs (also in Indonesian). Covers the state of a whole project or one area and saves a report. Not for a merge or deploy verdict on a change, unless the user types /kwav gate.
+description: kwav (Karsa Wave Audit). Use when the user types /kwav or asks to audit a project's security, performance, code quality, tests, database, UI, SEO, infra, SDLC, privacy, or docs (also in Indonesian). Covers the state of a whole project or one area and saves a report. Not for a merge or deploy verdict on a change, unless the user types /kwav gate.
 license: MIT
 allowed-tools: Read Grep Glob Bash(git rev-parse:*) Bash(git diff:*) Bash(git log:*) Bash(git ls-files:*) Bash(git status:*) Bash(composer audit:*) Bash(npm audit:*) Bash(go vet:*) Bash(govulncheck:*)
 metadata:
