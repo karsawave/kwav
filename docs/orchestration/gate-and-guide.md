@@ -1,12 +1,12 @@
-# 3. kwav as the parent: gate, guide, video, history, and map
+# 3. kwav as the entry point: gate, guide, video, history, and map
 
 **English** · [Bahasa Indonesia](gate-and-guide.id.md)
 
-kwav audits a whole project. Five related jobs live in their own skills: a merge gate ([kvgate](https://github.com/karsawave/kvgate)), user-guide screenshots ([GuShot](https://github.com/karsawave/gushot)), videos ([kvidi](https://github.com/karsawave/kvidi)), finding history ([kvemo](https://github.com/karsawave/kvemo)), and a dependency map ([kvmap](https://github.com/karsawave/kvmap)). kwav is the parent: `/kwav gate`, `/kwav guide`, `/kwav video`, `/kwav history`, and `/kwav map` hand the job to a subagent, which works in its own context and returns only the result.
+kwav audits a whole project. Five related jobs live in their own skills: a merge gate ([kvgate](https://github.com/karsawave/kvgate)), user-guide screenshots ([GuShot](https://github.com/karsawave/gushot)), videos ([kvidi](https://github.com/karsawave/kvidi)), finding history ([kvemo](https://github.com/karsawave/kvemo)), and a dependency map ([kvmap](https://github.com/karsawave/kvmap)). kwav is the entry point: `/kwav gate`, `/kwav guide`, `/kwav video`, `/kwav history`, and `/kwav map` hand the job to a subagent, which works in its own context and returns only the result.
 
 ```mermaid
 flowchart TD
-    K["kwav (parent)"] -->|"/kwav gate [target]"| G["kvgate skill"] --> GA["kvgate-auditor subagent"]
+    K["kwav (entry point)"] -->|"/kwav gate [target]"| G["kvgate skill"] --> GA["kvgate-auditor subagent"]
     K -->|"/kwav guide"| S["gushot skill"] --> SA["gushot-runner subagent"]
     K -->|"/kwav video [request]"| V["kvidi skill"] --> VA["kvidi-runner subagent"]
     K -->|"/kwav history [ID or path]"| M["kvemo skill"] --> MA["kvemo-historian subagent"]
@@ -25,7 +25,7 @@ Why a subagent: a gate runs tests and reads the whole diff, a capture prints a l
 | Question it answers | What is weak in this project? | Can this change be merged or deployed? | What does each step of the guide look like? | How do I show this work in a video? | What happened to a finding over time? | What can this change touch? |
 | Scope | whole project, or `diff` | working diff, path, branch, `a..b`, commit, `full` | one `gushot.json` | one folder in `videos/` | saved reports in `docs/kwav/` | a symbol, file, `path:line`, or finding ID |
 | Output | report in `docs/kwav/` | verdict: BLOCK, FIX BEFORE MERGE, OK WITH NOTES | PNG files, optional guide skeleton | MP4 files or a production package in `out/` | open, fixed, and returned findings, with dates | users and tests of the target |
-| Subagent | (parent) | `kvgate-auditor`, read-only, guard hook | `gushot-runner` | `kvidi-runner`, and `kvidi-editor` (read-only) for scripts | `kvemo-historian`, read-only | `kvmap-navigator`, read-only |
+| Subagent | (entry point) | `kvgate-auditor`, read-only, guard hook | `gushot-runner` | `kvidi-runner`, and `kvidi-editor` (read-only) for scripts | `kvemo-historian`, read-only | `kvmap-navigator`, read-only |
 
 ## Install the skills
 
