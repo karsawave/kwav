@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## kwav (Karsa Wave Audit) 1.7.0 · 2026-12-31
 - `/kwav article [request]` (alias `artikel`) hands off to the kvarti skill in the `kvarti-writer` subagent: plans, writes, refreshes, or checks an article with its SEO and GEO metadata. kwav shows you the brief and passes your answer on
 
 ## kwav (Karsa Wave Audit) 1.6.3 · 2026-12-31
