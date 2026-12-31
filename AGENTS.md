@@ -12,6 +12,23 @@ Working on the skill itself:
 - No em dash, en dash, ellipsis character, or curly quotes anywhere (CI fails on them). No filler words; see "Anti AI slop" in `SKILL.md`.
 - Add user-visible changes under `## Unreleased` in `CHANGELOG.md`. Docs come in pairs: `name.md` (English) and `name.id.md` (Indonesian).
 
+## Branches
+
+The same in all seven repos of the family. GitHub keeps two branches: `main` is what users install, `development` is where the work happens.
+
+- Commit on `development`. For a large or risky change, start a short branch from `development`, merge it back, and delete it.
+- Changes reach `main` only through a pull request from `development`, merged when `check` is green. CI may not run on a plain push to `development`, so run the tests before you push.
+- Merge with a merge commit: `gh pr merge --merge`. Squash and rebase create new commits on `main`, and the two branches drift apart. Leave out `--delete-branch`, because `development` stays.
+- Right after the merge, bring `development` up to date:
+
+  ```
+  git switch development && git pull --ff-only
+  git fetch origin && git merge --ff-only origin/main && git push
+  ```
+
+- Never force push `main` or `development`. If `--ff-only` fails, stop and look at the commits that differ.
+- An agent commits, pushes, and merges only when asked.
+
 ## Code style
 
 Write code that a programmer who has never seen this repo can follow.
